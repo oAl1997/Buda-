@@ -917,7 +917,7 @@
       '&body=' + encodeURIComponent(body);
 
     testStatus.className = 'test-status show';
-    testStatus.textContent = 'שולח את המבחן לאושר…';
+    testStatus.textContent = 'שולח את המבחן לאושר… זה יכול לקחת עד שתי דקות, אל תסגרו את הדף.';
     fallbackActions.classList.remove('show');
     testSubmit.disabled = true;
     testSubmit.textContent = 'שולח…';
@@ -937,7 +937,15 @@
     }
 
     var controller = ('AbortController' in window) ? new AbortController() : null;
-    var timer = controller ? setTimeout(function(){ controller.abort(); }, 25000) : null;
+    /* FormSubmit's AJAX endpoint is slow to answer — a verified test
+       submission took over a minute to confirm — so wait up to two
+       minutes before giving up. Aborting early is what made the send
+       look failed and kept the test out of the inbox. The activated
+       endpoint is the email one below: the random-string alias
+       FormSubmit issued for this form answers AJAX posts with a
+       server error, while this address confirms success. AJAX posts
+       also need the reCAPTCHA check turned off explicitly. */
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 120000) : null;
     fetch('https://formsubmit.co/ajax/osherhasson997@gmail.com', {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
@@ -945,6 +953,7 @@
       body: JSON.stringify({
         _subject: subject,
         _template: 'table',
+        _captcha: 'false',
         'שם': name,
         'חזרה אליי': contact,
         'איפה אני היום': status.value,
