@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#fdfdfc" />
-<meta name="description" content="אתם לא תקועים. אתם מפחדים לחיות. אושר חסון, מנטור NLP ליזמים ויזמיות צעירים: שוברים אמונות מגבילות, מחליפים שפה פנימית וחוזרים לחיים. בלי תירוצים. בלי ליטופים." />
+<meta name="description" content="אתם לא תקועים. אתם מפחדים לחיות. אושר חסון, מנטור NLP ליזמים ויזמיות צעירים: שוברים אמונות מגבילות באהבה, בכסף ובבריאות, מחליפים שפה פנימית וחוזרים לחיים. בלי תירוצים. בלי ליטופים." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="אתם כבר מתים. ואתם אלה שקוברים את עצמכם." />
 <meta property="og:description" content="אתם לא תקועים. אתם מפחדים לחיות. אושר חסון, מנטור NLP ליזמים ויזמיות צעירים. בלי תירוצים. בלי ליטופים." />
@@ -196,6 +196,54 @@
     font-size:1.28rem; line-height:1.5; margin:0 0 8px;
   }
   .principle p{margin:0; color:var(--ink-2); font-size:.98rem; line-height:1.8}
+
+  /* love / money / health — editorial chapters, hairlines not cards */
+  .topics{margin-top:64px; border-top:1px solid var(--line)}
+  .topic{
+    display:grid; grid-template-columns:210px 1fr; gap:56px;
+    padding:54px 0; border-bottom:1px solid var(--line);
+  }
+  .topic-head .num{
+    display:block; font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    color:var(--bronze); font-size:1.05rem; letter-spacing:.14em; margin-bottom:10px;
+  }
+  .topic-word{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:clamp(2.6rem,6vw,3.6rem); line-height:1.1; margin:0;
+  }
+  .topic-word::after{
+    content:""; display:block; width:44px; height:1px;
+    background:var(--bronze); margin-top:22px;
+  }
+  .topic h3{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:clamp(1.4rem,3.6vw,1.75rem); line-height:1.45; margin:6px 0 14px;
+  }
+  .topic .topic-body{margin:0; color:var(--ink-2); line-height:1.9; max-width:640px}
+  .topic-nlp{
+    margin-top:32px; padding-top:26px; border-top:1px solid var(--line);
+    display:grid; grid-template-columns:150px 1fr; gap:36px; align-items:start;
+  }
+  .topic-nlp .nlp-label{
+    font-size:.84rem; font-weight:400; letter-spacing:.2em;
+    color:var(--bronze-dark); line-height:1.7; padding-top:4px;
+  }
+  .topic-nlp p{margin:0; color:var(--ink-2); line-height:1.9}
+  .topic-nlp strong{color:var(--ink); font-weight:500}
+  .topic-q{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:1.28rem; line-height:1.6; color:var(--ink);
+    margin:30px 0 0;
+  }
+  .topic-q::before{content:"—  "; color:var(--bronze)}
+  .topics-close{
+    text-align:center; margin:56px auto 0; max-width:640px;
+  }
+  .topics-close p{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:clamp(1.35rem,3.6vw,1.65rem); line-height:1.6; margin:0 0 30px;
+  }
+  .topics-close .accent{color:var(--bronze-dark)}
 
   /* for whom */
   .split{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:60px}
@@ -415,6 +463,10 @@
     section{padding:76px 0 0}
     .steps{grid-template-columns:1fr; gap:44px; margin-top:52px}
     .principles{grid-template-columns:1fr; gap:36px; padding:36px 28px; margin-top:56px}
+    .topics{margin-top:48px}
+    .topic{grid-template-columns:1fr; gap:20px; padding:42px 0}
+    .topic-word::after{margin-top:16px}
+    .topic-nlp{grid-template-columns:1fr; gap:10px; margin-top:26px; padding-top:22px}
     .split{grid-template-columns:1fr}
     .split .col{padding:38px 30px}
     .builder{padding:36px 24px; margin-top:48px}
@@ -482,7 +534,7 @@
       קמים בבוקר, גוללים, מתלוננים, הולכים לישון. וחוזר חלילה.
       אני <strong>אושר חסון</strong>, מנטור בשיטת <strong>NLP</strong> ליזמים ויזמיות צעירים.
       בליווי שלי שוברים את האמונות שמחזיקות אתכם קטנים, מחליפים את השפה הפנימית —
-      ו<strong>חוזרים לחיים</strong>: לבנות, לזוז, ולהפסיק לחכות שמישהו יציל אתכם.
+      ו<strong>חוזרים לחיים</strong> באהבה, בכסף ובבריאות: לבנות, לזוז, ולהפסיק לחכות שמישהו יציל אתכם.
     </p>
     <div class="cta-row">
       <a class="btn btn-dark" href="#start">אני רוצה לחזור לחיים</a>
@@ -501,6 +553,9 @@
   <span>שוברים אמונות מגבילות</span><span class="sep">◆</span>
   <span>מחליפים שפה פנימית</span><span class="sep">◆</span>
   <span>בלי תירוצים</span><span class="sep">◆</span>
+  <span>אהבה</span><span class="sep">◆</span>
+  <span>כסף</span><span class="sep">◆</span>
+  <span>בריאות</span><span class="sep">◆</span>
   <span>קמים ועושים</span>
 </div>
 
@@ -567,6 +622,98 @@
     </div>
   </section>
 
+  <section id="topics">
+    <p class="sec-label">אהבה · כסף · בריאות</p>
+    <h2>שלושה תחומים.<br>אותו ראש מנהל את כולם.</h2>
+    <p class="lead">
+      אתם חושבים שיש לכם שלוש בעיות שונות. אין לכם. יש לכם תוכנה אחת ישנה
+      שמריצה את אותן אמונות מגבילות — בזוגיות, בחשבון הבנק ובגוף.
+      לכן NLP לא עובד רק על העסק: הוא משנה את הדרך שבה אתם חושבים, מדברים לעצמכם ומגיבים — ושם בדיוק שלושת התחומים נפגשים.
+    </p>
+
+    <div class="topics">
+      <article class="topic">
+        <div class="topic-head">
+          <span class="num">01</span>
+          <h3 class="topic-word">אהבה</h3>
+        </div>
+        <div>
+          <h3>אתם לא מוצאים אהבה. אתם מוצאים שוב ושוב את אותו כאב.</h3>
+          <p class="topic-body">
+            אותו טיפוס, אותה מריבה, אותה בריחה בדיוק כשמתקרבים. או שאתם נשארים
+            בקשר שמרוקן אתכם וקוראים לזה ״לפחות אני לא לבד״. זה לא מזל רע,
+            וזה לא ש״אין אנשים טובים״. זה דפוס — והוא חוזר כי משהו בפנים בוחר אותו שוב.
+          </p>
+          <div class="topic-nlp">
+            <span class="nlp-label">הקשר ל־NLP</span>
+            <p>
+              מזהים את האמונה שמנהלת את הבחירות — <strong>״אני לא מספיק״</strong>,
+              <strong>״אם אפתח, אפגע״</strong>, <strong>״אהבה צריך להרוויח״</strong> —
+              ומחליפים שפה פנימית ומסגור של קרבה ודחייה. לומדים לראות את מפת העולם
+              של הצד השני בלי לאבד את עצמכם, ומעגנים ביטחון שלא תלוי באישור של אף אחד.
+            </p>
+          </div>
+          <p class="topic-q">כמה פעמים עוד תקראו לאותו דפוס ״גורל״?</p>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="topic-head">
+          <span class="num">02</span>
+          <h3 class="topic-word">כסף</h3>
+        </div>
+        <div>
+          <h3>הבעיה היא לא שאין כסף. הבעיה היא מה לימדו אתכם לחשוב עליו.</h3>
+          <p class="topic-body">
+            ״כסף זה מלוכלך״. ״עשירים הם גנבים״. ״מי אני שאבקש מחיר כזה?״
+            אז אתם עובדים קשה, מתמחרים נמוך, מפחדים למכור ולבקש — ומתפלאים
+            שהחשבון נשאר ריק. אתם לא חסרי יכולת. אתם חסרי רשות, מבפנים, להרוויח.
+          </p>
+          <div class="topic-nlp">
+            <span class="nlp-label">הקשר ל־NLP</span>
+            <p>
+              חושפים את <strong>אמונות הכסף שהבאתם מהבית</strong>, מפרידים בין הערך
+              שלכם לבין המחיר שאתם גובים, וממסגרים מכירה מחדש: לא התחננות ולא דחיפה —
+              <strong>מתן ערך</strong>. בונים זהות של אדם שמותר לו להרוויח, לגדול
+              ולבקש את מה שמגיע לו, בלי להתנצל.
+            </p>
+          </div>
+          <p class="topic-q">אם הכסף היה מגיע מחר — הייתם יודעים לא לברוח ממנו?</p>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="topic-head">
+          <span class="num">03</span>
+          <h3 class="topic-word">בריאות</h3>
+        </div>
+        <div>
+          <h3>הגוף צועק את מה שהפה שלכם שותק.</h3>
+          <p class="topic-body">
+            עייפות שלא עוברת, אכילה כשכואב, שינה שבורה, ו״ממחר אני מתחיל״
+            שחוזר כבר שנה. אתם יודעים בדיוק מה נכון לגוף שלכם. אתם פשוט לא עושים
+            את זה — כי ההרגל הישן חזק יותר מההחלטה החדשה, והראש מנצח אתכם כל ערב מחדש.
+          </p>
+          <div class="topic-nlp">
+            <span class="nlp-label">הקשר ל־NLP</span>
+            <p>
+              מזהים <strong>טריגרים ותגובות אוטומטיות</strong> — מתח שמוביל לאכילה,
+              עייפות שמובילה לדחיינות — מחליפים את השפה הפנימית מול הגוף,
+              <strong>מעגנים מצב של רוגע ואנרגיה</strong> ובונים הרגלים קטנים
+              שמחזיקים גם כשאין חשק. זה לא תחליף לטיפול רפואי; זו הדרך להפסיק לחבל בעצמכם.
+            </p>
+          </div>
+          <p class="topic-q">כמה זמן עוד תדחו את הגוף היחיד שיש לכם?</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="topics-close">
+      <p>אהבה, כסף, בריאות — שלושתם מתחילים באותו מקום: לא במציאות. <span class="accent">בראש.</span><br>ושם בדיוק NLP עובד.</p>
+      <a class="btn btn-ghost" href="#start">איפה הכי כואב לכם? דברו איתי</a>
+    </div>
+  </section>
+
   <section>
     <p class="sec-label">לפני שפונים</p>
     <h2>זה בשבילכם? תהיו כנים.</h2>
@@ -615,6 +762,9 @@
         <button class="chip" type="button" aria-pressed="false" data-msg="אושר, אני צורך/ת בלי סוף תוכן על הצלחה אבל לא עושה כלום עם זה. אני צריך/ה מישהו שיזיז אותי מהראש לפעולה.">רק צורך, לא עושה</button>
         <button class="chip" type="button" aria-pressed="false" data-msg="אושר, אני מחכה לאישור מכולם ולא מתחיל/ה. אני רוצה להפסיק לפחד, לשנות את השפה הפנימית ולצאת לדרך.">מחכה לאישור</button>
         <button class="chip" type="button" aria-pressed="false" data-msg="אושר, התחלתי עסק ואני תקוע/ה. אני צריך/ה ליווי NLP חד שיגיד לי את האמת ויזיז אותי קדימה.">התחלתי ותקוע</button>
+        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, באהבה אני חוזר/ת שוב ושוב לאותו דפוס ולאותו כאב. אני רוצה ליווי בשיטת NLP שישבור את האמונה שמנהלת את הבחירות שלי.">אהבה — אותו דפוס</button>
+        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, כסף חוסם אותי: אני מפחד/ת למכור, לבקש ולתמחר כמו שמגיע לי. אני רוצה לשבור את אמונות הכסף שלי בליווי NLP ולהתחיל להרוויח בלי להתנצל.">כסף חוסם אותי</button>
+        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, הבריאות וההרגלים שלי תקועים: עייפות, דחיינות ו'ממחר אני מתחיל/ה'. אני רוצה ליווי NLP שיעזור לי לשנות את הדפוסים ולהתחיל לזוז באמת.">בריאות והרגלים</button>
       </div>
       <div class="preview" id="preview" aria-live="polite"></div>
       <div class="builder-actions">
@@ -715,6 +865,10 @@
       <details>
         <summary>מה זה NLP, ואיך זה עובד בליווי?</summary>
         <p>NLP (תכנות נוירו־לשוני) הוא ארגז כלים מעשי לשינוי דפוסי חשיבה והתנהגות: מזהים את האמונה המגבילה, משנים את המשמעות שנתתם לאירועים, ומעגנים הרגלים חדשים. בליווי זה לא נשאר תיאוריה — כל כלי מתורגם לפעולה בעסק ובחיים. זה לא טיפול פסיכולוגי ולא תחליף לו; זה מנטורינג חד עם שיטה.</p>
+      </details>
+      <details>
+        <summary>NLP עובד גם על אהבה, כסף ובריאות — או רק על עסקים?</summary>
+        <p>שלושתם, כי שלושתם מנוהלים מאותו מקום: האמונות והשפה הפנימית שלכם. באהבה זה הדפוס שבוחר שוב את אותו כאב, בכסף אלה האמונות מהבית שחוסמות אתכם מלבקש ולהרוויח, ובבריאות אלה הטריגרים וההרגלים האוטומטיים שמנצחים כל החלטה טובה. בליווי מזהים את האמונה, ממסגרים מחדש ומעגנים התנהגות חדשה — בכל תחום שבו אתם תקועים. חשוב: בתחום הבריאות זה לא תחליף לרופא או לטיפול רפואי.</p>
       </details>
       <details>
         <summary>זה מתאים גם לנשים?</summary>
