@@ -1111,26 +1111,46 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* rotating opening line: the inline script by the headline already
-     picked this visit's line; the button cycles to another one */
+     picked this visit's line; from there it cycles to the next line
+     automatically every 5 seconds, and the button jumps ahead */
   (function(){
     var btn = document.getElementById('heroRefresh');
     var title = document.getElementById('heroTitle');
-    if (!btn || !title || !window.HERO_LINES) return;
-    btn.addEventListener('click', function(){
-      var next = window.HERO_INDEX;
-      while (next === window.HERO_INDEX) {
-        next = Math.floor(Math.random() * window.HERO_LINES.length);
-      }
+    if (!title || !window.HERO_LINES) return;
+    var timer = null;
+    var swapping = false;
+
+    function show(next){
+      if (swapping) return;
+      swapping = true;
       window.HERO_INDEX = next;
       function apply(){
         document.getElementById('heroLine1').textContent = window.HERO_LINES[next][0];
         document.getElementById('heroLine2').textContent = window.HERO_LINES[next][1];
         title.classList.remove('swap');
+        swapping = false;
       }
       if (reduceMotion) { apply(); return; }
       title.classList.add('swap');
       setTimeout(apply, 260);
+    }
+
+    function advance(){
+      show((window.HERO_INDEX + 1) % window.HERO_LINES.length);
+    }
+
+    function start(){
+      if (timer) clearInterval(timer);
+      timer = setInterval(function(){
+        if (!document.hidden) advance();
+      }, 5000);
+    }
+
+    if (btn) btn.addEventListener('click', function(){
+      advance();
+      start(); /* a manual jump restarts the 5-second clock */
     });
+    start();
   })();
 
   /* price calculator: one dot per week of an 80-year life.
