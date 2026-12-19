@@ -110,7 +110,8 @@
       "knowsLanguage": "he",
       "sameAs": [
         "https://www.facebook.com/100005741611505",
-        "https://www.instagram.com/_osherhason/"
+        "https://www.instagram.com/_osherhason/",
+        "https://whatsapp.com/channel/0029VbERb2z1iUxbOYqmlR09"
       ],
       "contactPoint": {
         "@type": "ContactPoint",
@@ -376,6 +377,41 @@
     border-bottom:1px solid var(--bronze);
   }
   .hero-refresh:hover{color:var(--ink)}
+
+  /* ---------- WhatsApp channel invitation ---------- */
+  .wa-channel{
+    display:flex; align-items:center; gap:24px;
+    max-width:720px; margin:44px auto 0; padding:28px 32px;
+    background:var(--black); color:#f4f3ef; text-decoration:none; text-align:right;
+    transition:background .25s;
+  }
+  .wa-channel:hover{background:#1d1d1a}
+  .wa-icon{
+    flex:0 0 auto; width:58px; height:58px; border-radius:50%;
+    background:#25d366; color:#fff;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .wa-icon svg{width:32px; height:32px}
+  .wa-text{flex:1 1 auto; min-width:0}
+  .wa-title{
+    display:block; font-family:"Frank Ruhl Libre",serif; font-weight:500;
+    font-size:clamp(1.45rem,4vw,1.8rem); line-height:1.35; color:#fff;
+  }
+  .wa-sub{display:block; margin-top:6px; color:rgba(244,243,239,.72); line-height:1.75}
+  .wa-sub strong{color:#c9a876; font-weight:500}
+  .wa-action{
+    flex:0 0 auto; background:#25d366; color:#08351b;
+    font-weight:500; letter-spacing:.04em; line-height:1.4;
+    padding:14px 24px; border-radius:999px; white-space:nowrap;
+    transition:background .25s;
+  }
+  .wa-channel:hover .wa-action{background:#3ee07d}
+  .wa-channel.on-dark{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(201,168,118,.45);
+    margin-top:52px;
+  }
+  .wa-channel.on-dark:hover{background:rgba(255,255,255,.09)}
 
   /* ---------- quiet strip ---------- */
   .strip{
@@ -1074,6 +1110,8 @@
     .pain-list{margin-top:44px}
     .pain-list li{gap:20px; padding:28px 0}
     .final{padding:76px 24px 68px; margin-top:88px}
+    .wa-channel{flex-direction:column; text-align:center; gap:18px; padding:30px 24px; margin-top:38px}
+    .wa-action{width:100%; text-align:center; padding:16px 24px}
     .cta-row{flex-direction:column; align-items:stretch; max-width:420px; margin-inline:auto}
     .final .cta-row{margin-top:44px}
     .topbar a{padding:10px 18px}
@@ -1081,7 +1119,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .btn,.chip,.topbar a,summary::after,.copied,footer a,.social-row a,.opt span,h1,
+    .btn,.chip,.topbar a,summary::after,.copied,footer a,.social-row a,.opt span,h1,.wa-channel,.wa-action,
     .door,.door-leaf,.escape-opt{transition:none}
     .escape-stage.shake{animation:none}
   }
@@ -1101,6 +1139,10 @@
   <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.2v3h2.5v7h2.8z"/></symbol>
   <symbol id="icon-instagram" viewBox="0 0 24 24"><path d="M12 8.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8zm0-2.1a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm6.9-.3a1.24 1.24 0 1 1-2.48 0 1.24 1.24 0 0 1 2.48 0zM12 4.2c2.5 0 2.8 0 3.8.06 2.6.12 3.8 1.35 3.92 3.92.05 1 .06 1.3.06 3.82s0 2.8-.06 3.8c-.12 2.57-1.32 3.8-3.92 3.92-1 .05-1.3.06-3.8.06s-2.8 0-3.8-.06c-2.6-.12-3.8-1.35-3.92-3.92C4.2 14.8 4.2 14.5 4.2 12s0-2.8.06-3.8C4.38 5.63 5.6 4.4 8.2 4.28 9.2 4.2 9.5 4.2 12 4.2zM12 2.5c-2.56 0-2.88 0-3.88.06C4.9 2.7 2.7 4.9 2.56 8.12 2.5 9.12 2.5 9.44 2.5 12s0 2.88.06 3.88c.14 3.22 2.34 5.42 5.56 5.56 1 .05 1.32.06 3.88.06s2.88 0 3.88-.06c3.22-.14 5.42-2.34 5.56-5.56.06-1 .06-1.32.06-3.88s0-2.88-.06-3.88C21.3 4.9 19.1 2.7 15.88 2.56 14.88 2.5 14.56 2.5 12 2.5z"/></symbol>
   <symbol id="icon-tiktok" viewBox="0 0 24 24"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.8v3c-1.6 0-3-.5-4.1-1.3v6.3c0 3.5-2.4 5.7-5.6 5.7A5.5 5.5 0 0 1 5.4 15c0-3.2 2.6-5.6 6-5.4v3.1c-1.6-.3-2.9.7-2.9 2.3 0 1.4 1.1 2.4 2.5 2.4 1.5 0 2.5-1 2.5-2.8V3h3.1z"/></symbol>
+  <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+    <path d="M12 3.4a8.6 8.6 0 0 0-7.4 13L3.4 20.6l4.3-1.1A8.6 8.6 0 1 0 12 3.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path transform="translate(6.3 6.3) scale(.475)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+  </symbol>
 </svg>
 
 <header class="topbar">
@@ -1159,6 +1201,14 @@
       <a class="btn btn-dark" href="#start">אני רוצה לחזור לחיים</a>
       <a class="btn btn-ghost" href="#pain">קודם תכאיב לי</a>
     </div>
+    <a class="wa-channel" href="https://whatsapp.com/channel/0029VbERb2z1iUxbOYqmlR09" target="_blank" rel="noopener" aria-label="לעקוב אחרי ערוץ הוואטסאפ אושר חסון, מאסטר NLP">
+      <span class="wa-icon"><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg></span>
+      <span class="wa-text">
+        <span class="wa-title">משפט אחד חד ביום.</span>
+        <span class="wa-sub">עקבו אחרי ערוץ הוואטסאפ החדש <strong>״אושר חסון | מאסטר NLP״</strong> — בלי נחמה, בלי תירוצים.</span>
+      </span>
+      <span class="wa-action">לעקוב אחרי הערוץ <span aria-hidden="true">←</span></span>
+    </a>
     <p class="hero-note">צעד ראשון: <a href="#start">שיחת היכרות חינם של 30 דקות</a>, בלי התחייבות. לא מתאים למי שמחפש מוטיבציה של יום אחד — כן מתאים למי שמוכן לעבוד.</p>
     <div><button class="hero-refresh" type="button" id="heroRefresh" aria-label="הצגת משפט פתיחה אחר">עוד משפט ↻</button></div>
     <div class="social"><span class="social-label">אני זמין גם כאן</span><div class="social-row">
@@ -1730,6 +1780,14 @@
       <a class="btn btn-outline-light" href="https://m.me/100005741611505" target="_blank" rel="noopener">שלחו לי הודעה במסנג׳ר</a>
     </div>
     <p class="final-note">מתחילים ב<strong>שיחת היכרות חינם של 30 דקות</strong>. בלי התחייבות, בלי לחץ.</p>
+    <a class="wa-channel on-dark" href="https://whatsapp.com/channel/0029VbERb2z1iUxbOYqmlR09" target="_blank" rel="noopener" aria-label="לעקוב אחרי ערוץ הוואטסאפ אושר חסון, מאסטר NLP">
+      <span class="wa-icon"><svg aria-hidden="true"><use href="#icon-whatsapp"/></svg></span>
+      <span class="wa-text">
+        <span class="wa-title">עדיין לא מוכנים לזוז? קבלו משפט אחד חד ביום.</span>
+        <span class="wa-sub">עקבו אחרי ערוץ הוואטסאפ <strong>״אושר חסון | מאסטר NLP״</strong> — משפט שיעיר אתכם, כל יום.</span>
+      </span>
+      <span class="wa-action">לעקוב אחרי הערוץ <span aria-hidden="true">←</span></span>
+    </a>
     <div class="social"><span class="social-label">עקבו ודברו איתי</span><div class="social-row on-dark">
       <a href="https://www.facebook.com/100005741611505" target="_blank" rel="me noopener" aria-label="אושר חסון בפייסבוק"><svg aria-hidden="true"><use href="#icon-facebook"/></svg></a>
       <a href="https://www.instagram.com/_osherhason/" target="_blank" rel="me noopener" aria-label="אושר חסון באינסטגרם"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
