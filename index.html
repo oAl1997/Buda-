@@ -476,6 +476,156 @@
   .fallback-actions .btn{padding:14px 30px; min-height:52px; font-size:.98rem}
   .field.invalid > label,.field.invalid > legend{color:#9a3b2e}
 
+  /* ---------- escape room: three doors, one honest answer ---------- */
+  .escape-room{
+    background:var(--black); color:#f4f3ef;
+    padding:56px; margin-top:60px; overflow:hidden;
+  }
+  .escape-steps{
+    display:flex; flex-wrap:wrap; gap:10px 26px; margin:0 0 40px; padding:0;
+    list-style:none; font-size:.84rem; font-weight:400;
+    letter-spacing:.18em; color:rgba(244,243,239,.5);
+  }
+  .escape-steps li{display:inline-flex; align-items:center; gap:10px}
+  .escape-steps .step-dot{
+    width:8px; height:8px; border-radius:50%; flex:0 0 auto;
+    border:1px solid rgba(244,243,239,.45);
+  }
+  .escape-steps li.active{color:#c9a876}
+  .escape-steps li.active .step-dot{background:#c9a876; border-color:#c9a876}
+  .escape-steps li.done{color:rgba(244,243,239,.85)}
+  .escape-steps li.done .step-dot{background:#f4f3ef; border-color:#f4f3ef}
+  .doors{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px}
+  .door{
+    background:none; border:0; padding:0; color:inherit; text-align:center;
+    transition:opacity .5s ease;
+  }
+  .door-frame{
+    position:relative; display:block; height:340px;
+    border:1px solid rgba(201,168,118,.55);
+    outline:1px solid rgba(244,243,239,.14); outline-offset:7px;
+    background:#000; perspective:900px;
+  }
+  .door-inside{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:"Frank Ruhl Libre",serif; font-weight:300; font-size:4.6rem;
+    color:#c9a876;
+    background:radial-gradient(ellipse at 50% 62%, rgba(201,168,118,.34), rgba(0,0,0,0) 68%);
+  }
+  .door-leaf{
+    position:absolute; inset:0; display:block;
+    background:linear-gradient(160deg,#23231f 0%,#171714 55%,#10100f 100%);
+    transform-origin:100% 50%;
+    transition:transform 1s cubic-bezier(.22,.8,.3,1), box-shadow 1s ease;
+    backface-visibility:hidden;
+  }
+  .door:hover .door-leaf,.door:focus-visible .door-leaf{
+    box-shadow:inset 0 0 0 1px rgba(201,168,118,.65);
+  }
+  .door-panel{
+    position:absolute; right:16%; left:16%;
+    border:1px solid rgba(244,243,239,.16);
+  }
+  .door-panel.p-top{top:7%; height:34%}
+  .door-panel.p-bottom{bottom:7%; height:30%}
+  .door-name{
+    position:absolute; top:46%; right:0; left:0;
+    transform:translateY(-50%);
+    font-family:"Frank Ruhl Libre",serif; font-weight:500;
+    font-size:clamp(1.5rem,4vw,2.15rem); line-height:1.25; color:#f4f3ef;
+    padding:0 8px;
+  }
+  .door-knob{
+    position:absolute; top:50%; left:13px; width:13px; height:13px;
+    border-radius:50%; background:#c9a876;
+    box-shadow:0 0 0 4px rgba(201,168,118,.18);
+    transform:translateY(-50%);
+  }
+  .door-hint{
+    display:block; margin-top:24px; padding:0 4px;
+    color:rgba(244,243,239,.58); font-size:.94rem; line-height:1.65;
+  }
+  .door.open .door-leaf{
+    transform:rotateY(72deg);
+    box-shadow:-24px 0 44px rgba(0,0,0,.55);
+  }
+  .door.open .door-hint{color:#c9a876}
+  .door.dim{opacity:.32}
+  .door:disabled{cursor:default}
+  .escape-stage{
+    margin-top:48px; padding-top:40px;
+    border-top:1px solid rgba(244,243,239,.16);
+  }
+  .escape-wait{
+    margin:0; text-align:center; color:rgba(244,243,239,.62);
+    font-family:"Frank Ruhl Libre",serif; font-size:1.3rem; line-height:1.7;
+  }
+  .escape-door-tag{
+    margin:0 0 12px; font-size:.84rem; font-weight:400;
+    letter-spacing:.22em; color:#c9a876;
+  }
+  .escape-q{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:clamp(1.6rem,4.6vw,2.3rem); line-height:1.45;
+    margin:0 0 30px; max-width:720px;
+  }
+  .escape-q:focus,.escape-exit-title:focus{outline:none}
+  .escape-opts{display:flex; flex-direction:column; gap:12px; max-width:720px}
+  .escape-opt{
+    background:transparent; color:#f4f3ef; text-align:right;
+    border:1px solid rgba(244,243,239,.28);
+    padding:16px 22px; font-size:1.04rem; font-weight:300; line-height:1.65;
+    transition:border-color .25s, background .25s, opacity .25s;
+  }
+  .escape-opt:hover{border-color:#c9a876; background:rgba(201,168,118,.08)}
+  .escape-opt.chosen{border-color:#c9a876; background:rgba(201,168,118,.16)}
+  .escape-opt.wrong{
+    opacity:.45; border-color:#c96a5a; text-decoration:line-through;
+    text-decoration-color:#c96a5a;
+  }
+  .escape-opt:disabled{cursor:default}
+  .escape-locked{
+    display:none; margin:26px 0 0; max-width:720px;
+    padding-top:22px; border-top:1px solid rgba(201,106,90,.5);
+    color:#eda894; font-size:1.05rem; line-height:1.8;
+  }
+  .escape-locked.show{display:block}
+  @keyframes escapeShake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(7px)}
+    40%{transform:translateX(-7px)}
+    60%{transform:translateX(5px)}
+    80%{transform:translateX(-5px)}
+  }
+  .escape-stage.shake{animation:escapeShake .45s ease}
+  .escape-exit{text-align:center}
+  .escape-exit .escape-door-tag{margin-bottom:16px}
+  .escape-exit-title{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:clamp(2.6rem,7vw,4rem); line-height:1.15; margin:0 0 20px; color:#fff;
+  }
+  .escape-truth{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:clamp(1.3rem,3.8vw,1.65rem); line-height:1.65;
+    margin:0 auto; max-width:640px; color:#f4f3ef;
+  }
+  .escape-next{
+    margin:24px auto 0; max-width:560px;
+    color:rgba(244,243,239,.66); line-height:1.85;
+  }
+  .escape-actions{
+    display:flex; flex-wrap:wrap; gap:18px 26px;
+    justify-content:center; align-items:center; margin-top:38px;
+  }
+  .escape-actions .btn-light{background:#fff; color:var(--ink); border-color:#fff}
+  .escape-actions .btn-light:hover{background:#c9a876; border-color:#c9a876; color:var(--ink)}
+  .escape-again{
+    background:none; border:0; padding:10px 4px;
+    color:#c9a876; font-size:.98rem; font-weight:400; letter-spacing:.05em;
+    border-bottom:1px solid rgba(201,168,118,.6);
+  }
+  .escape-again:hover{color:#fff}
+
   /* ---------- faq ---------- */
   .faq{margin-top:56px; border-top:1px solid var(--line)}
   details{border-bottom:1px solid var(--line)}
@@ -569,6 +719,16 @@
     .price-stats .stat-label{font-size:.82rem}
     .dots-legend{gap:8px 20px}
     .builder{padding:36px 24px; margin-top:48px}
+    .escape-room{padding:36px 22px; margin-top:48px}
+    .escape-steps{gap:8px 18px; margin-bottom:32px; letter-spacing:.1em}
+    .doors{gap:14px}
+    .door-frame{height:238px; outline-offset:5px}
+    .door-inside{font-size:3rem}
+    .door-name{font-size:1.22rem}
+    .door-knob{left:8px; width:10px; height:10px}
+    .door-hint{margin-top:18px; font-size:.82rem}
+    .escape-stage{margin-top:38px; padding-top:32px}
+    .escape-actions{flex-direction:column}
     .test{padding:36px 24px; margin-top:48px}
     .test-grid{grid-template-columns:1fr; gap:30px}
     .test-result{padding:28px 24px}
@@ -583,7 +743,9 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .btn,.chip,.topbar a,summary::after,.copied,footer a,.social-row a,.opt span,h1{transition:none}
+    .btn,.chip,.topbar a,summary::after,.copied,footer a,.social-row a,.opt span,h1,
+    .door,.door-leaf,.escape-opt{transition:none}
+    .escape-stage.shake{animation:none}
   }
 </style>
 </head>
@@ -957,6 +1119,81 @@
   </section>
 
 
+  <section id="escape">
+    <p class="sec-label">חדר הבריחה</p>
+    <h2>שלוש דלתות.<br>אחת מהן שלכם.</h2>
+    <p class="lead">פחד, כסף, מה יגידו. בחרו את הדלת שהכי כואבת — מאחוריה שאלה אחת. תענו בכנות ותצאו. תנסו לברוח עם תירוץ, והדלת תישאר נעולה. מי שיוצא, מגיע למבחן.</p>
+
+    <div class="escape-room" id="escapeRoom">
+      <ol class="escape-steps" id="escapeSteps" aria-hidden="true">
+        <li class="active"><span class="step-dot"></span>בוחרים דלת</li>
+        <li><span class="step-dot"></span>עונים בכנות</li>
+        <li><span class="step-dot"></span>יוצאים למבחן</li>
+      </ol>
+
+      <div class="doors" id="escapeDoors">
+        <button class="door" type="button" data-door="fear" aria-label="פתיחת דלת הפחד">
+          <span class="door-frame">
+            <span class="door-inside" aria-hidden="true">?</span>
+            <span class="door-leaf" aria-hidden="true">
+              <span class="door-panel p-top"></span>
+              <span class="door-panel p-bottom"></span>
+              <span class="door-name">פחד</span>
+              <span class="door-knob"></span>
+            </span>
+          </span>
+          <span class="door-hint">הדלת שאתם עוברים לידה כל יום</span>
+        </button>
+        <button class="door" type="button" data-door="money" aria-label="פתיחת דלת הכסף">
+          <span class="door-frame">
+            <span class="door-inside" aria-hidden="true">?</span>
+            <span class="door-leaf" aria-hidden="true">
+              <span class="door-panel p-top"></span>
+              <span class="door-panel p-bottom"></span>
+              <span class="door-name">כסף</span>
+              <span class="door-knob"></span>
+            </span>
+          </span>
+          <span class="door-hint">הדלת עם המנעול הכי ישן</span>
+        </button>
+        <button class="door" type="button" data-door="judgment" aria-label="פתיחת דלת מה יגידו">
+          <span class="door-frame">
+            <span class="door-inside" aria-hidden="true">?</span>
+            <span class="door-leaf" aria-hidden="true">
+              <span class="door-panel p-top"></span>
+              <span class="door-panel p-bottom"></span>
+              <span class="door-name">מה יגידו</span>
+              <span class="door-knob"></span>
+            </span>
+          </span>
+          <span class="door-hint">הדלת שכולם שומעים מבעדה</span>
+        </button>
+      </div>
+
+      <div class="escape-stage" id="escapeStage" aria-live="polite">
+        <p class="escape-wait" id="escapeWait">בחרו דלת אחת. הכי כואבת. בלי לייפות.</p>
+
+        <div id="escapeQuestion" hidden>
+          <p class="escape-door-tag" id="escapeDoorTag"></p>
+          <h3 class="escape-q" id="escapeQ" tabindex="-1"></h3>
+          <div class="escape-opts" id="escapeOpts"></div>
+          <p class="escape-locked" id="escapeLocked" role="alert"></p>
+        </div>
+
+        <div class="escape-exit" id="escapeExit" hidden>
+          <p class="escape-door-tag" id="escapeExitTag"></p>
+          <h3 class="escape-exit-title" id="escapeExitTitle" tabindex="-1">יצאתם.</h3>
+          <p class="escape-truth" id="escapeTruth"></p>
+          <p class="escape-next">אבל לצאת מהחדר זה לא לצאת מהחיים הישנים. הצעד הבא הוא מבחן ההתאמה — דקה אחת, בלי תשובות נכונות, רק אמת.</p>
+          <div class="escape-actions">
+            <a class="btn btn-light" href="#test">למבחן ההתאמה</a>
+            <button class="escape-again" type="button" id="escapeAgain">לנסות דלת אחרת</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="test">
     <p class="sec-label">מבחן התאמה</p>
     <h2>מתאימים לליווי? בואו נבדוק.</h2>
@@ -1259,6 +1496,168 @@
     /* the erased state is correct from the first paint; moving the
        slider animates the dots erasing (or coming back) */
     update(0);
+  })();
+
+  /* escape room: pick a door, answer its one question honestly to
+     get out. An excuse keeps the door locked; an honest answer opens
+     the way to the suitability test. Nothing is stored or sent. */
+  (function(){
+    var room = document.getElementById('escapeRoom');
+    if (!room) return;
+    var doors = Array.prototype.slice.call(room.querySelectorAll('.door'));
+    var steps = room.querySelectorAll('#escapeSteps li');
+    var stage = document.getElementById('escapeStage');
+    var wait = document.getElementById('escapeWait');
+    var qBox = document.getElementById('escapeQuestion');
+    var qTag = document.getElementById('escapeDoorTag');
+    var qTitle = document.getElementById('escapeQ');
+    var optsBox = document.getElementById('escapeOpts');
+    var locked = document.getElementById('escapeLocked');
+    var exitBox = document.getElementById('escapeExit');
+    var exitTag = document.getElementById('escapeExitTag');
+    var exitTitle = document.getElementById('escapeExitTitle');
+    var truth = document.getElementById('escapeTruth');
+    var again = document.getElementById('escapeAgain');
+    var busy = false;
+
+    var DOORS = {
+      fear: {
+        name: 'דלת הפחד',
+        question: 'אם הפחד לא היה מנהל אתכם — מה הייתם עושים כבר השבוע?',
+        options: [
+          { text: 'לצאת עם הרעיון שלי לאור, גם אם הוא עוד לא מושלם', honest: true },
+          { text: 'לבקש את המחיר שמגיע לי, בלי להתנצל', honest: true },
+          { text: 'לחכות שארגיש מוכן/ה לגמרי', honest: false }
+        ],
+        locked: 'הדלת לא נפתחת עם ״כשאהיה מוכנים״. מוכנות לא מגיעה לפני התנועה — היא מגיעה ממנה. בחרו שוב, בכנות.',
+        truth: 'שימו לב: ידעתם את התשובה מיד. הפחד לא הסתיר אותה מכם — הוא רק דחה אותה, שבוע אחרי שבוע.'
+      },
+      money: {
+        name: 'דלת הכסף',
+        question: 'מה באמת עוצר אתכם מלהרוויח יותר?',
+        options: [
+          { text: 'אני מפחד/ת למכור ולבקש', honest: true },
+          { text: 'לימדו אותי שכסף זה מלוכלך, או שזה לא בשביל אנשים כמוני', honest: true },
+          { text: 'אין כסף בחוץ. לכולם קשה עכשיו', honest: false }
+        ],
+        locked: '״לכולם קשה״ זה משפט ששומר עליכם קטנים. יש אנשים שמרוויחים גם עכשיו. מה באמת עוצר אתכם?',
+        truth: 'זו לא בעיית שוק. זו אמונה שהבאתם מהבית — ואמונות אפשר להחליף. בדיוק שם NLP נכנס.'
+      },
+      judgment: {
+        name: 'דלת מה יגידו',
+        question: 'של מי הקול בראש שלכם כשאתם עוצרים את עצמכם?',
+        options: [
+          { text: 'של ההורים והמשפחה', honest: true },
+          { text: 'של חברים שיצחקו אם אכשל', honest: true },
+          { text: 'אף אחד לא שופט אותי. אני פשוט לא רוצה', honest: false }
+        ],
+        locked: 'אם באמת לא אכפת לכם מה יגידו — למה עוד לא זזתם? בחרו שוב, בלי לייפות.',
+        truth: 'האנשים האלה לא יחיו את החיים שלכם ולא ישלמו את המחיר עליהם. אז למה הם אלה שמחליטים?'
+      }
+    };
+
+    function setStep(index){
+      steps.forEach(function(li, i){
+        li.classList.toggle('active', i === index);
+        li.classList.toggle('done', i < index);
+      });
+    }
+
+    function scrollToStage(){
+      stage.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'center'
+      });
+    }
+
+    function openDoor(doorBtn){
+      if (busy) return;
+      busy = true;
+      var data = DOORS[doorBtn.getAttribute('data-door')];
+      doors.forEach(function(d){
+        d.disabled = true;
+        d.classList.toggle('open', d === doorBtn);
+        d.classList.toggle('dim', d !== doorBtn);
+      });
+      setStep(1);
+      wait.hidden = true;
+      exitBox.hidden = true;
+      qTag.textContent = data.name + ' · שאלה אחת כדי לצאת';
+      qTitle.textContent = data.question;
+      locked.textContent = '';
+      locked.classList.remove('show');
+      optsBox.innerHTML = '';
+      data.options.forEach(function(opt){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'escape-opt';
+        btn.textContent = opt.text;
+        btn.addEventListener('click', function(){
+          answer(data, opt, btn);
+        });
+        optsBox.appendChild(btn);
+      });
+      /* let the door swing open before the question lands */
+      setTimeout(function(){
+        qBox.hidden = false;
+        busy = false;
+        scrollToStage();
+        qTitle.focus({ preventScroll: true });
+      }, reduceMotion ? 60 : 950);
+    }
+
+    function answer(data, opt, btn){
+      if (busy || btn.disabled) return;
+      if (!opt.honest) {
+        btn.disabled = true;
+        btn.classList.add('wrong');
+        locked.textContent = 'עדיין נעול. ' + data.locked;
+        locked.classList.add('show');
+        if (!reduceMotion) {
+          stage.classList.remove('shake');
+          void stage.offsetWidth; /* restart the shake */
+          stage.classList.add('shake');
+        }
+        return;
+      }
+      busy = true;
+      btn.classList.add('chosen');
+      optsBox.querySelectorAll('.escape-opt').forEach(function(b){
+        b.disabled = true;
+      });
+      locked.classList.remove('show');
+      setTimeout(function(){
+        qBox.hidden = true;
+        exitTag.textContent = data.name + ' · עניתם בכנות';
+        truth.textContent = data.truth;
+        exitBox.hidden = false;
+        setStep(2);
+        busy = false;
+        scrollToStage();
+        exitTitle.focus({ preventScroll: true });
+      }, reduceMotion ? 60 : 650);
+    }
+
+    function reset(){
+      if (busy) return;
+      doors.forEach(function(d){
+        d.disabled = false;
+        d.classList.remove('open', 'dim');
+      });
+      qBox.hidden = true;
+      exitBox.hidden = true;
+      wait.hidden = false;
+      setStep(0);
+      document.getElementById('escapeDoors').scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'center'
+      });
+    }
+
+    doors.forEach(function(d){
+      d.addEventListener('click', function(){ openDoor(d); });
+    });
+    again.addEventListener('click', reset);
   })();
 
   var chips = document.querySelectorAll('#chips .chip');
