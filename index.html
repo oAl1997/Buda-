@@ -124,6 +124,14 @@
   .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line-strong)}
   .btn-ghost:hover{border-color:var(--ink)}
   .hero-note{margin-top:30px; color:var(--ink-3); font-size:.94rem; letter-spacing:.02em}
+  h1{transition:opacity .25s ease, transform .25s ease}
+  h1.swap{opacity:0; transform:translateY(8px)}
+  .hero-refresh{
+    margin-top:14px; background:none; border:0; padding:8px 4px;
+    color:var(--bronze-dark); font-size:.92rem; font-weight:400; letter-spacing:.06em;
+    border-bottom:1px solid var(--bronze);
+  }
+  .hero-refresh:hover{color:var(--ink)}
 
   /* ---------- quiet strip ---------- */
   .strip{
@@ -167,6 +175,90 @@
   .pain-list small{
     display:block; color:var(--ink-3); font-size:1rem; line-height:1.8; margin-top:8px;
   }
+
+  /* price calculator: every dot is one week until 80 */
+  .price-calc{background:var(--panel); padding:56px; margin-top:60px}
+  .price-top{
+    display:grid; grid-template-columns:1.25fr .75fr; gap:56px; align-items:end;
+    padding-bottom:40px; border-bottom:1px solid var(--line);
+  }
+  .price-control label{
+    display:block; font-size:.86rem; font-weight:400;
+    letter-spacing:.24em; color:var(--bronze-dark); margin-bottom:6px;
+  }
+  .age-display{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:2.4rem; line-height:1.15; margin-bottom:18px;
+  }
+  .age-display .age-unit{font-size:1.15rem; color:var(--ink-2)}
+  .age-slider{--fill:19.7%}
+  .age-range{
+    -webkit-appearance:none; appearance:none;
+    width:100%; height:44px; margin:0; cursor:pointer; background:transparent;
+    background-image:linear-gradient(to right, var(--bronze) var(--fill), var(--line-strong) var(--fill));
+    background-size:100% 2px; background-position:center; background-repeat:no-repeat;
+  }
+  .age-range::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:28px; height:28px; border-radius:50%;
+    background:var(--ink); border:3px solid var(--bg);
+    box-shadow:0 2px 10px rgba(20,20,18,.28); cursor:grab;
+  }
+  .age-range::-webkit-slider-thumb:active{cursor:grabbing; background:var(--bronze-dark)}
+  .age-range::-moz-range-thumb{
+    width:22px; height:22px; border-radius:50%;
+    background:var(--ink); border:3px solid var(--bg);
+    box-shadow:0 2px 10px rgba(20,20,18,.28); cursor:grab;
+  }
+  .age-range::-moz-range-track{background:transparent}
+  .age-range:focus-visible{outline:1px solid var(--bronze); outline-offset:4px}
+  .age-scale{position:relative; height:1.5em; margin-top:2px}
+  .age-scale span{
+    position:absolute; transform:translateX(-50%);
+    font-size:.82rem; color:var(--ink-3); letter-spacing:.04em;
+  }
+  .age-scale span:first-child{transform:none}
+  .age-scale span:last-child{transform:translateX(-100%)}
+  .price-remaining{text-align:left}
+  .price-big{
+    display:block; font-family:"Frank Ruhl Libre",serif; font-weight:300;
+    font-size:clamp(3.4rem,8vw,5rem); line-height:1; color:var(--bronze-dark);
+  }
+  .price-big-label{
+    display:block; margin-top:12px;
+    font-size:.95rem; font-weight:400; letter-spacing:.1em; color:var(--ink-2);
+  }
+  .dots-wrap{margin-top:40px}
+  #weeksCanvas{display:block; width:100%}
+  .dots-legend{
+    display:flex; flex-wrap:wrap; gap:10px 34px; margin-top:26px;
+    font-size:.92rem; color:var(--ink-2);
+  }
+  .dots-legend span{display:inline-flex; align-items:center; gap:9px}
+  .dots-legend .dot{
+    width:9px; height:9px; border-radius:50%; flex:0 0 auto; display:inline-block;
+  }
+  .dot-left{background:var(--ink)}
+  .dot-now{background:var(--bronze); box-shadow:0 0 0 3px rgba(151,120,74,.25)}
+  .dot-gone{background:#d8d5cb}
+  .price-stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:40px;
+    margin-top:44px; padding-top:36px; border-top:1px solid var(--line);
+  }
+  .price-stats .stat-num{
+    display:block; font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:2.1rem; line-height:1.1; color:var(--ink);
+  }
+  .price-stats .stat-label{
+    display:block; margin-top:8px; color:var(--ink-3);
+    font-size:.9rem; line-height:1.6; letter-spacing:.03em;
+  }
+  .price-verdict{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:clamp(1.3rem,3.6vw,1.6rem); line-height:1.6;
+    text-align:center; max-width:620px; margin:48px auto 0;
+  }
+  .price-cta{text-align:center; margin-top:34px}
 
   /* steps: numbered columns, hairline above */
   .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:52px; margin-top:64px}
@@ -469,6 +561,13 @@
     .topic-nlp{grid-template-columns:1fr; gap:10px; margin-top:26px; padding-top:22px}
     .split{grid-template-columns:1fr}
     .split .col{padding:38px 30px}
+    .price-calc{padding:36px 24px; margin-top:48px}
+    .price-top{grid-template-columns:1fr; gap:34px; padding-bottom:32px}
+    .price-remaining{text-align:center}
+    .price-stats{gap:18px; margin-top:36px; padding-top:28px}
+    .price-stats .stat-num{font-size:1.55rem}
+    .price-stats .stat-label{font-size:.82rem}
+    .dots-legend{gap:8px 20px}
     .builder{padding:36px 24px; margin-top:48px}
     .test{padding:36px 24px; margin-top:48px}
     .test-grid{grid-template-columns:1fr; gap:30px}
@@ -484,7 +583,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .btn,.chip,.topbar a,summary::after,.copied,footer a,.social-row a,.opt span{transition:none}
+    .btn,.chip,.topbar a,summary::after,.copied,footer a,.social-row a,.opt span,h1{transition:none}
   }
 </style>
 </head>
@@ -526,9 +625,29 @@
         <div class="wordmark-sub" dir="ltr">NLP MENTORING</div>
       </div>
     </div>
-    <h1>אתם כבר מתים.
-      <span class="thin">ואתם אלה שקוברים את עצמכם.</span>
+    <h1 id="heroTitle"><span id="heroLine1">אתם כבר מתים.</span>
+      <span class="thin" id="heroLine2">ואתם אלה שקוברים את עצמכם.</span>
     </h1>
+    <script>
+      /* A different opening line on every entry. Runs inline, right
+         after the headline, so the swap happens before first paint
+         and visitors never see the default line flash. */
+      window.HERO_LINES = [
+        ['אתם כבר מתים.', 'ואתם אלה שקוברים את עצמכם.'],
+        ['אתם לא תקועים.', 'אתם מפחדים.'],
+        ['הבוס לא יזכור.', 'הילדים כן.'],
+        ['החיים לא מחכים לכם.', 'אתם אלה שמחכים.'],
+        ['אף אחד לא ייתן לכם רשות.', 'לחיות את החיים שלכם.'],
+        ['אתם לא צריכים עוד מוטיבציה.', 'אתם צריכים להפסיק לשקר לעצמכם.'],
+        ['עוד יום ראשון עבר.', 'כמה עוד תבזבזו?'],
+        ['אתם לא עייפים מהחיים.', 'אתם עייפים מלחיות בשביל אחרים.'],
+        ['מחר לא ישתנה כלום.', 'אם היום לא תזוזו.'],
+        ['הפחד לא שומר עליכם.', 'הוא קובר אתכם לאט.']
+      ];
+      window.HERO_INDEX = Math.floor(Math.random() * window.HERO_LINES.length);
+      document.getElementById('heroLine1').textContent = window.HERO_LINES[window.HERO_INDEX][0];
+      document.getElementById('heroLine2').textContent = window.HERO_LINES[window.HERO_INDEX][1];
+    </script>
     <div class="hero-rule" aria-hidden="true"></div>
     <p class="hero-sub">
       קמים בבוקר, גוללים, מתלוננים, הולכים לישון. וחוזר חלילה.
@@ -541,6 +660,7 @@
       <a class="btn btn-ghost" href="#pain">קודם תכאיב לי</a>
     </div>
     <p class="hero-note">לא מתאים למי שמחפש מוטיבציה של יום אחד. כן מתאים למי שמוכן לעבוד.</p>
+    <div><button class="hero-refresh" type="button" id="heroRefresh" aria-label="הצגת משפט פתיחה אחר">עוד משפט ↻</button></div>
     <div class="social"><span class="social-label">אני זמין גם כאן</span><div class="social-row">
       <a href="https://www.facebook.com/100005741611505" target="_blank" rel="noopener" aria-label="אושר חסון בפייסבוק"><svg aria-hidden="true"><use href="#icon-facebook"/></svg></a>
       <a href="https://www.instagram.com/_osherhason/" target="_blank" rel="noopener" aria-label="אושר חסון באינסטגרם"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
@@ -575,6 +695,66 @@
       <li><span class="num">04</span><span><span class="pain-title">אתם מחכים לאישור. מההורים, מהחברים, מהאלגוריתם.</span>
         <small>אף אחד לא ייתן לכם רשות לחיות. זה בדיוק העניין.</small></span></li>
     </ul>
+  </section>
+
+  <section id="price">
+    <p class="sec-label">מחשבון המחיר</p>
+    <h2>כמה שנים עוד?</h2>
+    <p class="lead">הזיזו את הסליידר לגיל שלכם ותסתכלו טוב. כל נקודה היא שבוע אחד עד גיל 80 — במקרה הטוב. הנקודות שנמחקו לא חוזרות, ואף אחד לא יחזיר לכם אותן.</p>
+
+    <div class="price-calc">
+      <div class="price-top">
+        <div class="price-control">
+          <label for="ageRange">הגיל שלכם</label>
+          <div class="age-display"><span id="ageValue">30</span> <span class="age-unit">שנים</span></div>
+          <div class="age-slider" id="ageSlider" dir="ltr">
+            <input class="age-range" type="range" id="ageRange" min="18" max="79" step="1" value="30" aria-describedby="weeksLeftLabel">
+            <div class="age-scale" aria-hidden="true">
+              <span style="left:0%">18</span>
+              <span style="left:19.7%">30</span>
+              <span style="left:36.1%">40</span>
+              <span style="left:52.5%">50</span>
+              <span style="left:68.9%">60</span>
+              <span style="left:85.2%">70</span>
+              <span style="left:100%">79</span>
+            </div>
+          </div>
+        </div>
+        <div class="price-remaining" aria-live="polite">
+          <span class="price-big" id="weeksLeft">2,600</span>
+          <span class="price-big-label" id="weeksLeftLabel">שבועות נשארו עד גיל 80</span>
+        </div>
+      </div>
+
+      <div class="dots-wrap">
+        <canvas id="weeksCanvas" role="img" aria-label="מפת שבועות: בגיל 30 נמחקו 1,560 שבועות ונשארו 2,600 שבועות עד גיל 80"></canvas>
+      </div>
+      <div class="dots-legend" aria-hidden="true">
+        <span><i class="dot dot-left"></i>שבועות שנשארו</span>
+        <span><i class="dot dot-now"></i>השבוע הזה</span>
+        <span><i class="dot dot-gone"></i>שבועות שנמחקו</span>
+      </div>
+
+      <div class="price-stats">
+        <div>
+          <span class="stat-num" id="yearsLeft">50</span>
+          <span class="stat-label">שנים · קיצים · ימי הולדת</span>
+        </div>
+        <div>
+          <span class="stat-num" id="weeksGone">1,560</span>
+          <span class="stat-label">שבועות כבר נמחקו</span>
+        </div>
+        <div>
+          <span class="stat-num" id="percentLeft">63%</span>
+          <span class="stat-label">מהדרך עד 80 עוד לפניכם</span>
+        </div>
+      </div>
+
+      <p class="price-verdict" id="priceVerdict">זה נשמע הרבה — עד שמבינים כמה מהר נמחקו אלה שלפניהם.</p>
+      <div class="price-cta">
+        <a class="btn btn-dark" href="#start">לא מבזבזים עוד שבוע</a>
+      </div>
+    </div>
   </section>
 
   <section id="nlp">
@@ -927,6 +1107,140 @@
 <div class="sticky-cta"><a href="#start">אני רוצה לחזור לחיים</a></div>
 
 <script>
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* rotating opening line: the inline script by the headline already
+     picked this visit's line; the button cycles to another one */
+  (function(){
+    var btn = document.getElementById('heroRefresh');
+    var title = document.getElementById('heroTitle');
+    if (!btn || !title || !window.HERO_LINES) return;
+    btn.addEventListener('click', function(){
+      var next = window.HERO_INDEX;
+      while (next === window.HERO_INDEX) {
+        next = Math.floor(Math.random() * window.HERO_LINES.length);
+      }
+      window.HERO_INDEX = next;
+      function apply(){
+        document.getElementById('heroLine1').textContent = window.HERO_LINES[next][0];
+        document.getElementById('heroLine2').textContent = window.HERO_LINES[next][1];
+        title.classList.remove('swap');
+      }
+      if (reduceMotion) { apply(); return; }
+      title.classList.add('swap');
+      setTimeout(apply, 260);
+    });
+  })();
+
+  /* price calculator: one dot per week of an 80-year life.
+     Lived weeks are erased; the bronze dot is this week. */
+  (function(){
+    var WEEKS_PER_YEAR = 52, LIFE_YEARS = 80;
+    var TOTAL_WEEKS = WEEKS_PER_YEAR * LIFE_YEARS;
+    var range = document.getElementById('ageRange');
+    var slider = document.getElementById('ageSlider');
+    var canvas = document.getElementById('weeksCanvas');
+    if (!range || !canvas) return;
+    var ctx = canvas.getContext('2d');
+    var displayLived = 0;   /* dots erased so far, animated */
+    var rafId = null;
+
+    function fmt(n){ return n.toLocaleString('he-IL'); }
+
+    function draw(){
+      var width = canvas.clientWidth;
+      if (!width) return;
+      var cols = width >= 640 ? 104 : 52;
+      var rows = Math.ceil(TOTAL_WEEKS / cols);
+      var spacing = width / cols;
+      var height = rows * spacing;
+      var dpr = window.devicePixelRatio || 1;
+      canvas.style.height = height + 'px';
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      var erased = Math.floor(displayLived);
+      var r = Math.max(1.5, spacing * 0.31);
+      for (var i = 0; i < TOTAL_WEEKS; i++) {
+        var x = (i % cols) * spacing + spacing / 2;
+        var y = Math.floor(i / cols) * spacing + spacing / 2;
+        ctx.beginPath();
+        if (i < erased) {
+          ctx.fillStyle = '#d8d5cb';
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+        } else if (i === erased) {
+          ctx.fillStyle = '#97784a';
+          ctx.arc(x, y, r * 1.45, 0, Math.PI * 2);
+        } else {
+          ctx.fillStyle = '#141412';
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      }
+    }
+
+    function animateTo(target, duration){
+      if (rafId) cancelAnimationFrame(rafId);
+      if (reduceMotion || !duration) {
+        displayLived = target; draw(); return;
+      }
+      var from = displayLived;
+      var start = null;
+      function step(ts){
+        if (!start) start = ts;
+        var t = Math.min(1, (ts - start) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        displayLived = from + (target - from) * eased;
+        draw();
+        if (t < 1) rafId = requestAnimationFrame(step);
+        else rafId = null;
+      }
+      rafId = requestAnimationFrame(step);
+    }
+
+    function verdict(age){
+      if (age < 35) return 'זה נשמע הרבה — עד שמבינים כמה מהר נמחקו אלה שלפניהם.';
+      if (age < 50) return 'השעון כבר לא לוחש. הוא צועק. כמה מהשבועות שנשארו עוד תתנו לפחד?';
+      if (age < 65) return 'אין זמן לעוד ״אחרי החגים״. כל שבוע שנשאר הוא החלטה.';
+      return 'זה הזמן שנשאר. לא מחר, לא ביום ראשון — עכשיו.';
+    }
+
+    function update(duration){
+      var age = parseInt(range.value, 10);
+      var lived = age * WEEKS_PER_YEAR;
+      var left = TOTAL_WEEKS - lived;
+      document.getElementById('ageValue').textContent = age;
+      document.getElementById('weeksLeft').textContent = fmt(left);
+      document.getElementById('yearsLeft').textContent = LIFE_YEARS - age;
+      document.getElementById('weeksGone').textContent = fmt(lived);
+      document.getElementById('percentLeft').textContent =
+        Math.round(left / TOTAL_WEEKS * 100) + '%';
+      document.getElementById('priceVerdict').textContent = verdict(age);
+      canvas.setAttribute('aria-label',
+        'מפת שבועות: בגיל ' + age + ' נמחקו ' + fmt(lived) +
+        ' שבועות ונשארו ' + fmt(left) + ' שבועות עד גיל 80');
+      var pct = (age - range.min) / (range.max - range.min) * 100;
+      slider.style.setProperty('--fill', pct + '%');
+      animateTo(lived, duration);
+    }
+
+    range.addEventListener('input', function(){
+      update(320);
+    });
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(draw, 120);
+    });
+
+    /* the erased state is correct from the first paint; moving the
+       slider animates the dots erasing (or coming back) */
+    update(0);
+  })();
+
   var chips = document.querySelectorAll('#chips .chip');
   var preview = document.getElementById('preview');
   var copied = document.getElementById('copied');
