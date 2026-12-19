@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#fdfdfc" />
 <!-- SEO / indexing: canonical home is the GitHub Pages address below.
      Everything search engines and social previews need lives in this block. -->
-<meta name="description" content="אתם לא תקועים — אתם מפחדים לחיות. אושר חסון, מנטור NLP ליזמים ויזמיות צעירים: שוברים אמונות מגבילות באהבה, בכסף ובבריאות וחוזרים לחיים. בלי תירוצים." />
-<meta name="keywords" content="אושר חסון, מנטור NLP, NLP, תכנות נוירו לשוני, מנטור ליזמים, מנטור ליזמיות, ליווי יזמים צעירים, אמונות מגבילות, שפה פנימית, הצלחה, אושר, הגשמה עצמית, אהבה, כסף, בריאות, Osher Hasson" />
+<meta name="description" content="אתם לא תקועים — אתם מפחדים לחיות. אושר חסון, מנטור NLP ליזמים ויזמיות צעירים: שוברים אמונות מגבילות באהבה, בכסף ובבריאות וחוזרים לחיים. שיחת היכרות חינם, 30 דקות, בלי התחייבות." />
+<meta name="keywords" content="אושר חסון, מנטור NLP, NLP, תכנות נוירו לשוני, מנטור ליזמים, מנטור ליזמיות, ליווי יזמים צעירים, שיחת היכרות חינם, אמונות מגבילות, שפה פנימית, הצלחה, אושר, הגשמה עצמית, אהבה, כסף, בריאות, Osher Hasson" />
 <meta name="author" content="אושר חסון" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -33,7 +33,7 @@
 <meta property="og:locale" content="he_IL" />
 <meta property="og:url" content="https://oal1997.github.io/Buda-/" />
 <meta property="og:title" content="אתם כבר מתים. ואתם אלה שקוברים את עצמכם. | אושר חסון — מנטור NLP" />
-<meta property="og:description" content="אתם לא תקועים — אתם מפחדים לחיות. אושר חסון, מנטור NLP ליזמים ויזמיות צעירים: שוברים אמונות מגבילות באהבה, בכסף ובבריאות וחוזרים לחיים. בלי תירוצים. בלי ליטופים." />
+<meta property="og:description" content="אתם לא תקועים — אתם מפחדים לחיות. אושר חסון, מנטור NLP ליזמים ויזמיות צעירים: שוברים אמונות מגבילות באהבה, בכסף ובבריאות וחוזרים לחיים. בלי ליטופים. שיחת היכרות חינם, 30 דקות, בלי התחייבות." />
 <meta property="og:image" content="https://oal1997.github.io/Buda-/assets/og-logo.png" />
 <meta property="og:image:secure_url" content="https://oal1997.github.io/Buda-/assets/og-logo.png" />
 <meta property="og:image:type" content="image/png" />
@@ -142,6 +142,16 @@
         "itemListElement": [
           {
             "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "ILS",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "שיחת היכרות חינם — 30 דקות",
+              "description": "שיחת היכרות ראשונה של 30 דקות, בלי התחייבות: מספרים איפה תקועים, מזהים מה באמת עוצר אתכם ויוצאים עם צעד הבא ברור."
+            }
+          },
+          {
+            "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
               "name": "ליווי NLP ליזמים ויזמיות צעירים",
@@ -216,10 +226,18 @@
         },
         {
           "@type": "Question",
+          "name": "מה קורה בשיחת ההיכרות החינם?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "זו שיחה של 30 דקות, בלי התחייבות ובלי לחץ. מספרים איפה אתם תקועים, מזהים יחד מה באמת עוצר אתכם, ובסוף תדעו מה הצעד הבא שלכם — גם אם תחליטו לא להמשיך לליווי. לקביעה שלחו לי הודעה במסנג׳ר או מלאו את מבחן ההתאמה, ואחזור אליכם אישית."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "כמה זה עולה?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "תלוי בליווי שמתאים לכם. שלחו הודעה, נדבר, תבינו בדיוק מה מקבלים — ואז תחליטו. בלי לחץ ובלי אותיות קטנות."
+            "text": "שיחת ההיכרות הראשונה — 30 דקות — היא חינם ובלי התחייבות. מחיר הליווי תלוי במה שמתאים לכם: בשיחה תבינו בדיוק מה מקבלים, ורק אז תחליטו. בלי לחץ ובלי אותיות קטנות."
           }
         },
         {
@@ -345,6 +363,11 @@
   .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line-strong)}
   .btn-ghost:hover{border-color:var(--ink)}
   .hero-note{margin-top:30px; color:var(--ink-3); font-size:.94rem; letter-spacing:.02em}
+  .hero-note a{
+    color:var(--bronze-dark); font-weight:400; text-decoration:none;
+    border-bottom:1px solid var(--bronze); padding-bottom:2px;
+  }
+  .hero-note a:hover{color:var(--ink)}
   h1{transition:opacity .25s ease, transform .25s ease}
   h1.swap{opacity:0; transform:translateY(8px)}
   .hero-refresh{
@@ -595,6 +618,90 @@
     content:""; display:block; width:44px; height:1px;
     background:var(--bronze); opacity:.65; margin:0 auto 22px;
   }
+
+  /* ---------- about: who I am ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:300px 1fr; gap:64px;
+    margin-top:60px; align-items:start;
+  }
+  .about-aside{
+    background:var(--panel); padding:44px 36px; text-align:center;
+    position:sticky; top:112px;
+  }
+  .about-aside .logo-mark{width:96px; height:96px; margin:0 auto; color:var(--ink)}
+  .about-name{
+    font-family:"Frank Ruhl Libre",serif; font-weight:500;
+    font-size:2rem; line-height:1.2; margin:26px 0 6px;
+  }
+  .about-role{
+    color:var(--bronze-dark); font-size:.9rem; font-weight:400;
+    letter-spacing:.14em; line-height:1.7; margin:0;
+  }
+  .about-rule{width:44px; height:1px; background:var(--bronze); margin:26px auto}
+  .about-aside .about-credo{margin:0; color:var(--ink-2); line-height:1.85; font-size:.98rem}
+  .about-aside .social{margin-top:30px}
+  .about-body p{
+    margin:0 0 26px; color:var(--ink-2);
+    font-size:1.1rem; line-height:1.95; max-width:680px;
+  }
+  .about-body p strong{color:var(--ink); font-weight:500}
+  .about-body p.about-open{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:clamp(1.45rem,3.8vw,1.85rem); line-height:1.55; color:var(--ink);
+  }
+  .about-facts{margin:44px 0 0; border-top:1px solid var(--line)}
+  .about-fact{
+    display:grid; grid-template-columns:170px 1fr; gap:36px;
+    padding:22px 0; border-bottom:1px solid var(--line);
+  }
+  .about-fact dt{
+    font-size:.84rem; font-weight:400; letter-spacing:.2em;
+    color:var(--bronze-dark); line-height:1.7; padding-top:4px;
+  }
+  .about-fact dd{margin:0; color:var(--ink); line-height:1.8}
+  .about-body p.about-close{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    font-size:1.35rem; line-height:1.65; color:var(--ink); margin:40px 0 0;
+  }
+  .about-close .accent{color:var(--bronze-dark)}
+
+  /* ---------- free intro call ---------- */
+  .call-offer{background:var(--black); color:#f4f3ef; padding:56px; margin-top:60px}
+  .call-grid{
+    display:grid; grid-template-columns:.85fr 1.15fr; gap:56px; align-items:start;
+  }
+  .call-minutes{
+    display:block; font-family:"Frank Ruhl Libre",serif; font-weight:300;
+    font-size:clamp(4.2rem,10vw,6.4rem); line-height:1; color:#c9a876;
+  }
+  .call-unit{
+    display:block; margin-top:16px; color:#fff;
+    font-size:1.05rem; font-weight:400; letter-spacing:.12em; line-height:1.6;
+  }
+  .call-note{
+    margin:22px 0 0; color:rgba(244,243,239,.66);
+    line-height:1.85; max-width:380px;
+  }
+  .call-steps{margin:0; padding:0; list-style:none; border-top:1px solid rgba(255,255,255,.16)}
+  .call-steps li{
+    display:flex; gap:28px; align-items:baseline;
+    padding:24px 0; border-bottom:1px solid rgba(255,255,255,.16);
+  }
+  .call-steps .num{
+    font-family:"Frank Ruhl Libre",serif; font-weight:400;
+    color:#c9a876; font-size:1.05rem; letter-spacing:.14em;
+    flex:0 0 auto; min-width:2.4ch;
+  }
+  .call-steps h3{
+    font-family:"Frank Ruhl Libre",serif; font-weight:500;
+    font-size:1.35rem; line-height:1.4; margin:0 0 6px; color:#fff;
+  }
+  .call-steps p{margin:0; color:rgba(244,243,239,.66); line-height:1.8}
+  .call-actions{display:flex; flex-wrap:wrap; gap:16px; margin-top:40px}
+  .call-offer .btn-light{background:#fff; color:var(--ink); border-color:#fff}
+  .call-offer .btn-light:hover{background:#c9a876; border-color:#c9a876; color:var(--ink)}
+  .call-offer .btn-outline-light{background:transparent; color:#fff; border-color:rgba(255,255,255,.38)}
+  .call-offer .btn-outline-light:hover{border-color:#fff}
 
   /* ---------- message builder ---------- */
   .builder{background:var(--panel); padding:56px; margin-top:60px}
@@ -878,6 +985,8 @@
   .final .btn-light:hover{background:#c9a876; border-color:#c9a876; color:var(--ink)}
   .final .btn-outline-light{background:transparent; color:#fff; border-color:rgba(255,255,255,.38)}
   .final .btn-outline-light:hover{border-color:#fff}
+  .final-note{margin-top:30px; color:rgba(244,243,239,.6); font-size:.98rem; letter-spacing:.04em}
+  .final-note strong{color:#c9a876; font-weight:500}
 
   footer{
     margin-top:0; padding:38px 0 132px;
@@ -939,6 +1048,14 @@
     .price-stats .stat-num{font-size:1.55rem}
     .price-stats .stat-label{font-size:.82rem}
     .dots-legend{gap:8px 20px}
+    .about-grid{grid-template-columns:1fr; gap:40px; margin-top:48px}
+    .about-aside{position:static; padding:36px 28px}
+    .about-aside .logo-mark{width:80px; height:80px}
+    .about-fact{grid-template-columns:1fr; gap:6px; padding:18px 0}
+    .call-offer{padding:36px 24px; margin-top:48px}
+    .call-grid{grid-template-columns:1fr; gap:36px}
+    .call-steps li{gap:18px; padding:20px 0}
+    .call-actions{flex-direction:column; align-items:stretch}
     .builder{padding:36px 24px; margin-top:48px}
     .escape-room{padding:36px 22px; margin-top:48px}
     .escape-steps{gap:8px 18px; margin-bottom:32px; letter-spacing:.1em}
@@ -1042,7 +1159,7 @@
       <a class="btn btn-dark" href="#start">אני רוצה לחזור לחיים</a>
       <a class="btn btn-ghost" href="#pain">קודם תכאיב לי</a>
     </div>
-    <p class="hero-note">לא מתאים למי שמחפש מוטיבציה של יום אחד. כן מתאים למי שמוכן לעבוד.</p>
+    <p class="hero-note">צעד ראשון: <a href="#start">שיחת היכרות חינם של 30 דקות</a>, בלי התחייבות. לא מתאים למי שמחפש מוטיבציה של יום אחד — כן מתאים למי שמוכן לעבוד.</p>
     <div><button class="hero-refresh" type="button" id="heroRefresh" aria-label="הצגת משפט פתיחה אחר">עוד משפט ↻</button></div>
     <div class="social"><span class="social-label">אני זמין גם כאן</span><div class="social-row">
       <a href="https://www.facebook.com/100005741611505" target="_blank" rel="me noopener" aria-label="אושר חסון בפייסבוק"><svg aria-hidden="true"><use href="#icon-facebook"/></svg></a>
@@ -1311,23 +1428,95 @@
     </div>
   </section>
 
+  <section id="about">
+    <p class="sec-label">מי אני</p>
+    <h2>נעים להכיר.<br>עכשיו בלי מסכות.</h2>
+    <div class="about-grid">
+      <aside class="about-aside">
+        <svg class="logo-mark" role="img" aria-label="הלוגו של אושר חסון"><use href="#logo-mark"/></svg>
+        <p class="about-name">אושר חסון</p>
+        <p class="about-role">מנטור NLP ליזמים ויזמיות צעירים</p>
+        <div class="about-rule" aria-hidden="true"></div>
+        <p class="about-credo">הצלחה, אושר והגשמה עצמית — לא כסיסמה. כדרך חיים שעובדים בשבילה.</p>
+        <div class="social"><span class="social-label">דברו איתי גם כאן</span><div class="social-row">
+          <a href="https://www.facebook.com/100005741611505" target="_blank" rel="me noopener" aria-label="אושר חסון בפייסבוק"><svg aria-hidden="true"><use href="#icon-facebook"/></svg></a>
+          <a href="https://www.instagram.com/_osherhason/" target="_blank" rel="me noopener" aria-label="אושר חסון באינסטגרם"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="אושר חסון בטיקטוק"><svg aria-hidden="true"><use href="#icon-tiktok"/></svg></a>
+        </div></div>
+      </aside>
+      <div class="about-body">
+        <p class="about-open">אני אושר חסון, ואני מלווה יזמים ויזמיות צעירים לחזור לחיים. לא בעוד קורס שיישאר פתוח בלשונית, ולא בעוד משפט מוטיבציה שמתאדה בבוקר — בעבודה אמיתית על הראש שמנהל אתכם.</p>
+        <p>אני רואה את הדור הזה מקרוב: אנשים מוכשרים, עם רעיונות טובים, שמתים לאט מול מסך. עובדים קשה בשביל החלום של מישהו אחר, מחכים לאישור, וקוראים לזה ביטחון. ההורים שלנו עבדו בידיים ולא ויתרו על הכבוד שלהם. אני מסרב לקבל שדור שלם יוותר על החיים שלו בשביל נוחות.</p>
+        <p>בליווי שלי, <strong>בשיטת NLP</strong>, אנחנו מזהים את האמונה המגבילה שמחזיקה אתכם קטנים, מחליפים את השפה הפנימית, מעגנים הרגלים חדשים — ומתרגמים הכול לפעולה: בעסק, באהבה, בכסף ובבריאות. שכירים עם רעיון, עצמאים בתחילת הדרך, יזמיות ויזמים שתקועים — העבודה מתחילה באותו מקום: להפסיק לשקר לעצמכם.</p>
+        <p>ומה לא תמצאו אצלי? הבטחות לכסף מהיר, ליטופים, או מישהו שיגיד לכם שאתם מדהימים בזמן שאתם לא זזים. זה לא טיפול פסיכולוגי ולא תחליף לו. זה מנטורינג חד, עם שיטה, ועם מחויבות — שלכם ושלי.</p>
+        <dl class="about-facts">
+          <div class="about-fact">
+            <dt>השיטה</dt>
+            <dd>NLP — תכנות נוירו־לשוני: אמונות מגבילות, שפה פנימית, מסגור מחדש ועיגון הרגלים</dd>
+          </div>
+          <div class="about-fact">
+            <dt>את מי אני מלווה</dt>
+            <dd>יזמים ויזמיות צעירים, שכירים עם רעיון ועצמאים בתחילת הדרך</dd>
+          </div>
+          <div class="about-fact">
+            <dt>תחומי העבודה</dt>
+            <dd>עסק ויזמות · אהבה וזוגיות · כסף · בריאות והרגלים</dd>
+          </div>
+          <div class="about-fact">
+            <dt>איך מתחילים</dt>
+            <dd>שיחת היכרות חינם של 30 דקות, בלי התחייבות. משם מחליטים יחד אם ממשיכים לליווי</dd>
+          </div>
+        </dl>
+        <p class="about-close">אם אתם מחפשים נחמה — אני לא הכתובת. <span class="accent">אם נמאס לכם באמת, בואו נדבר.</span></p>
+      </div>
+    </div>
+  </section>
+
   <section id="start">
     <p class="sec-label">הצעד הראשון</p>
-    <h2>שלחו הודעה. עכשיו, לא מחר.</h2>
-    <p class="lead">בחרו מה הכי כואב לכם כרגע, וההודעה תיכתב בשבילכם. העתיקו, שלחו לי במסנג׳ר — ונתחיל לעבוד בשיטת NLP, כמו בני אדם חיים.</p>
+    <h2>שיחת היכרות חינם.<br>30 דקות. בלי התחייבות.</h2>
+    <p class="lead">לא צריך להחליט היום על ליווי, ולא צריך להגיע מוכנים. מתחילים בשיחה אחת: נכיר, תספרו איפה אתם תקועים, ואני אגיד לכם בכנות אם ואיך אני יכול לעזור. אם זה לא מתאים — תשמעו את זה ממני, בלי לחץ ובלי אותיות קטנות.</p>
+
+    <div class="call-offer">
+      <div class="call-grid">
+        <div>
+          <span class="call-minutes">30</span>
+          <span class="call-unit">דקות · חינם · בלי התחייבות</span>
+          <p class="call-note">זו לא שיחת מכירה בתחפושת. זו שיחה כדי להבין אם יש בינינו התאמה — ואם אין, לא קרה כלום.</p>
+        </div>
+        <ol class="call-steps">
+          <li><span class="num">01</span><span>
+            <h3>מספרים את האמת</h3>
+            <p>איפה אתם היום, מה הכי כואב, ומה כבר ניסיתם. בלי לייפות ובלי תשובות נכונות.</p>
+          </span></li>
+          <li><span class="num">02</span><span>
+            <h3>מזהים מה עוצר אתכם</h3>
+            <p>איזו אמונה או דפוס מנהלים אתכם מאחורי הקלעים — בעסק, באהבה, בכסף או בבריאות.</p>
+          </span></li>
+          <li><span class="num">03</span><span>
+            <h3>יוצאים עם צעד הבא</h3>
+            <p>תדעו בדיוק מה הצעד הבא שלכם, גם אם תחליטו לא להמשיך איתי. ההחלטה שלכם, בלי התחייבות.</p>
+          </span></li>
+        </ol>
+      </div>
+      <div class="call-actions">
+        <a class="btn btn-light" href="https://m.me/100005741611505" target="_blank" rel="noopener">לקביעת השיחה במסנג׳ר</a>
+        <a class="btn btn-outline-light" href="#test">או קודם מבחן התאמה</a>
+      </div>
+    </div>
 
     <div class="builder">
-      <h3>מה עוצר אתכם?</h3>
-      <p>בחירה אחת. הכי כואבת. בלי לייפות.</p>
+      <h3>לקביעת השיחה: מה עוצר אתכם?</h3>
+      <p>בחרו את הכאב הכי גדול, וההודעה תיכתב בשבילכם — כולל בקשה לשיחת היכרות חינם. העתיקו ושלחו לי במסנג׳ר.</p>
       <div class="chips" id="chips">
-        <button class="chip" type="button" aria-pressed="true" data-msg="אושר, יש לי רעיון כבר הרבה זמן והוא עדיין רק בראש. נמאס לי לחכות ליום ראשון. אני רוצה ליווי בשיטת NLP שיזיז אותי באמת.">הרעיון תקוע בראש</button>
-        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, אני עובד/ת קשה בשביל החלום של מישהו אחר ומרגיש/ה שאני מת/ה לאט. אני רוצה לשבור את האמונה שמחזיקה אותי שם ולבנות משהו משלי.">עובד בשביל אחרים</button>
-        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, אני צורך/ת בלי סוף תוכן על הצלחה אבל לא עושה כלום עם זה. אני צריך/ה מישהו שיזיז אותי מהראש לפעולה.">רק צורך, לא עושה</button>
-        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, אני מחכה לאישור מכולם ולא מתחיל/ה. אני רוצה להפסיק לפחד, לשנות את השפה הפנימית ולצאת לדרך.">מחכה לאישור</button>
-        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, התחלתי עסק ואני תקוע/ה. אני צריך/ה ליווי NLP חד שיגיד לי את האמת ויזיז אותי קדימה.">התחלתי ותקוע</button>
-        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, באהבה אני חוזר/ת שוב ושוב לאותו דפוס ולאותו כאב. אני רוצה ליווי בשיטת NLP שישבור את האמונה שמנהלת את הבחירות שלי.">אהבה — אותו דפוס</button>
-        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, כסף חוסם אותי: אני מפחד/ת למכור, לבקש ולתמחר כמו שמגיע לי. אני רוצה לשבור את אמונות הכסף שלי בליווי NLP ולהתחיל להרוויח בלי להתנצל.">כסף חוסם אותי</button>
-        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, הבריאות וההרגלים שלי תקועים: עייפות, דחיינות ו'ממחר אני מתחיל/ה'. אני רוצה ליווי NLP שיעזור לי לשנות את הדפוסים ולהתחיל לזוז באמת.">בריאות והרגלים</button>
+        <button class="chip" type="button" aria-pressed="true" data-msg="אושר, יש לי רעיון כבר הרבה זמן והוא עדיין רק בראש. נמאס לי לחכות ליום ראשון. אני רוצה ליווי בשיטת NLP שיזיז אותי באמת. אני רוצה לקבוע שיחת היכרות חינם של 30 דקות.">הרעיון תקוע בראש</button>
+        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, אני עובד/ת קשה בשביל החלום של מישהו אחר ומרגיש/ה שאני מת/ה לאט. אני רוצה לשבור את האמונה שמחזיקה אותי שם ולבנות משהו משלי. אני רוצה לקבוע שיחת היכרות חינם של 30 דקות.">עובד בשביל אחרים</button>
+        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, אני צורך/ת בלי סוף תוכן על הצלחה אבל לא עושה כלום עם זה. אני צריך/ה מישהו שיזיז אותי מהראש לפעולה. אני רוצה לקבוע שיחת היכרות חינם של 30 דקות.">רק צורך, לא עושה</button>
+        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, אני מחכה לאישור מכולם ולא מתחיל/ה. אני רוצה להפסיק לפחד, לשנות את השפה הפנימית ולצאת לדרך. אני רוצה לקבוע שיחת היכרות חינם של 30 דקות.">מחכה לאישור</button>
+        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, התחלתי עסק ואני תקוע/ה. אני צריך/ה ליווי NLP חד שיגיד לי את האמת ויזיז אותי קדימה. אני רוצה לקבוע שיחת היכרות חינם של 30 דקות.">התחלתי ותקוע</button>
+        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, באהבה אני חוזר/ת שוב ושוב לאותו דפוס ולאותו כאב. אני רוצה ליווי בשיטת NLP שישבור את האמונה שמנהלת את הבחירות שלי. אני רוצה לקבוע שיחת היכרות חינם של 30 דקות.">אהבה — אותו דפוס</button>
+        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, כסף חוסם אותי: אני מפחד/ת למכור, לבקש ולתמחר כמו שמגיע לי. אני רוצה לשבור את אמונות הכסף שלי בליווי NLP ולהתחיל להרוויח בלי להתנצל. אני רוצה לקבוע שיחת היכרות חינם של 30 דקות.">כסף חוסם אותי</button>
+        <button class="chip" type="button" aria-pressed="false" data-msg="אושר, הבריאות וההרגלים שלי תקועים: עייפות, דחיינות ו'ממחר אני מתחיל/ה'. אני רוצה ליווי NLP שיעזור לי לשנות את הדפוסים ולהתחיל לזוז באמת. אני רוצה לקבוע שיחת היכרות חינם של 30 דקות.">בריאות והרגלים</button>
       </div>
       <div class="preview" id="preview" aria-live="polite"></div>
       <div class="builder-actions">
@@ -1517,8 +1706,12 @@
         <p>דווקא כן. רוב מי שמגיע אליי עדיין שכיר. לא קופצים מהצוק — בונים את הדבר שלכם בצד, צעד אחרי צעד, עד שאפשר לעזוב בביטחון.</p>
       </details>
       <details>
+        <summary>מה קורה בשיחת ההיכרות החינם?</summary>
+        <p>זו שיחה של 30 דקות, בלי התחייבות ובלי לחץ. מספרים איפה אתם תקועים, מזהים יחד מה באמת עוצר אתכם, ובסוף תדעו מה הצעד הבא שלכם — גם אם תחליטו לא להמשיך לליווי. לקביעה שלחו לי הודעה במסנג׳ר או מלאו את מבחן ההתאמה, ואחזור אליכם אישית.</p>
+      </details>
+      <details>
         <summary>כמה זה עולה?</summary>
-        <p>תלוי בליווי שמתאים לכם. שלחו הודעה, נדבר, תבינו בדיוק מה מקבלים — ואז תחליטו. בלי לחץ ובלי אותיות קטנות.</p>
+        <p>שיחת ההיכרות הראשונה — 30 דקות — היא חינם ובלי התחייבות. מחיר הליווי תלוי במה שמתאים לכם: בשיחה תבינו בדיוק מה מקבלים, ורק אז תחליטו. בלי לחץ ובלי אותיות קטנות.</p>
       </details>
       <details>
         <summary>מה אם אני לא בטוח/ה שאני מוכן/ה?</summary>
@@ -1536,6 +1729,7 @@
       <a class="btn btn-light" href="#start">אני מתחיל/ה היום</a>
       <a class="btn btn-outline-light" href="https://m.me/100005741611505" target="_blank" rel="noopener">שלחו לי הודעה במסנג׳ר</a>
     </div>
+    <p class="final-note">מתחילים ב<strong>שיחת היכרות חינם של 30 דקות</strong>. בלי התחייבות, בלי לחץ.</p>
     <div class="social"><span class="social-label">עקבו ודברו איתי</span><div class="social-row on-dark">
       <a href="https://www.facebook.com/100005741611505" target="_blank" rel="me noopener" aria-label="אושר חסון בפייסבוק"><svg aria-hidden="true"><use href="#icon-facebook"/></svg></a>
       <a href="https://www.instagram.com/_osherhason/" target="_blank" rel="me noopener" aria-label="אושר חסון באינסטגרם"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
@@ -1562,7 +1756,7 @@
   </footer>
 </div>
 
-<div class="sticky-cta"><a href="#start">אני רוצה לחזור לחיים</a></div>
+<div class="sticky-cta"><a href="#start">שיחת היכרות חינם · 30 דקות</a></div>
 
 <script>
   var reduceMotion = window.matchMedia &&
