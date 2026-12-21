@@ -342,5 +342,109 @@ body.menu-open{overflow:hidden}
 })();
 </script>
 
+
+<!-- פופאפ יציאה: מבחן התאמה -->
+<style>
+#exit-popup{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(17,17,16,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s;font-family:Heebo,sans-serif}
+#exit-popup.show{opacity:1;pointer-events:auto}
+#exit-popup .exit-card{position:relative;width:min(520px,100%);background:#fdfdfc;color:#141412;border-top:4px solid #97784a;box-shadow:0 30px 90px rgba(0,0,0,.38);padding:44px 42px 36px;text-align:center;transform:translateY(26px) scale(.98);transition:transform .45s cubic-bezier(.22,.9,.28,1)}
+#exit-popup.show .exit-card{transform:translateY(0) scale(1)}
+#exit-popup .exit-label{font-size:.72rem;letter-spacing:.28em;color:#97784a;margin-bottom:14px}
+#exit-popup h2{margin:0 0 16px;font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:clamp(2rem,7vw,3rem);line-height:1.12}
+#exit-popup p{margin:0 auto 30px;max-width:420px;font-size:1.08rem;font-weight:300;line-height:1.8;color:#3d3d38}
+#exit-popup .exit-actions{display:flex;flex-direction:column;gap:12px}
+#exit-popup .exit-cta{display:block;background:#111110;color:#f4f3ef;text-decoration:none;padding:16px 24px;font-size:1.05rem;letter-spacing:.04em;transition:.25s}
+#exit-popup .exit-cta:hover,#exit-popup .exit-cta:focus-visible{background:#97784a;color:#fff;outline:none}
+#exit-popup .exit-dismiss{background:none;border:1px solid #d8d4ca;color:#55554e;padding:13px 24px;font:inherit;font-size:.98rem;cursor:pointer;transition:.25s}
+#exit-popup .exit-dismiss:hover,#exit-popup .exit-dismiss:focus-visible{border-color:#97784a;color:#141412;outline:none}
+#exit-popup .exit-close{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border:none;background:transparent;color:#55554e;font-size:1.25rem;cursor:pointer;line-height:1}
+#exit-popup .exit-close:hover{color:#97784a}
+body.exit-popup-open{overflow:hidden}
+@media(max-width:640px){#exit-popup{padding:14px}#exit-popup .exit-card{padding:40px 24px 28px}}
+@media(prefers-reduced-motion:reduce){#exit-popup,#exit-popup .exit-card{transition:none}}
+</style>
+<div id="exit-popup" role="dialog" aria-modal="true" aria-labelledby="exit-popup-title" aria-hidden="true">
+  <div class="exit-card">
+    <button class="exit-close" type="button" aria-label="סגירת החלון">✕</button>
+    <div class="exit-label">מבחן התאמה</div>
+    <h2 id="exit-popup-title">רגע. לפני שאתם בורחים.</h2>
+    <p>מבחן התאמה של דקה. תגלו אם אתם תקועים, או מפחדים לחיות.</p>
+    <div class="exit-actions">
+      <a class="exit-cta" href="./#test">עשו את המבחן</a>
+      <button class="exit-dismiss" type="button">לא, אני מעדיף להישאר תקוע</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var popup=document.getElementById('exit-popup');
+  if(!popup) return;
+  var LAST='osher-exit-popup-last', DONE='osher-test-done', WEEK=7*24*60*60*1000;
+  var started=Date.now(), shown=false, lastFocus=null;
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
+  function blocked(){
+    if(get(DONE)) return true;
+    var last=parseInt(get(LAST)||'0',10);
+    return !!(last && Date.now()-last<WEEK);
+  }
+  var result=document.getElementById('testResult');
+  if(result){
+    var markDone=function(){ if(result.classList.contains('show')){ set(DONE,Date.now()); close(false); } };
+    new MutationObserver(markDone).observe(result,{attributes:true,attributeFilter:['class']});
+    markDone();
+  }
+  if(blocked()) return;
+  function busy(){
+    var cookie=document.getElementById('cookie-banner');
+    var menu=document.getElementById('side-menu');
+    if(cookie&&cookie.classList.contains('show')) return true;
+    if(menu&&menu.classList.contains('show')) return true;
+    var test=document.getElementById('test');
+    if(test){ var r=test.getBoundingClientRect(); if(r.top<window.innerHeight&&r.bottom>0) return true; }
+    return false;
+  }
+  function show(){
+    if(shown||blocked()||busy()) return false;
+    shown=true; set(LAST,Date.now()); lastFocus=document.activeElement;
+    popup.classList.add('show'); popup.setAttribute('aria-hidden','false');
+    document.body.classList.add('exit-popup-open');
+    var cta=popup.querySelector('.exit-cta'); if(cta) cta.focus({preventScroll:true});
+    return true;
+  }
+  function close(remember){
+    if(!popup.classList.contains('show')) return;
+    if(remember!==false) set(LAST,Date.now());
+    popup.classList.remove('show'); popup.setAttribute('aria-hidden','true');
+    document.body.classList.remove('exit-popup-open');
+    if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  popup.querySelector('.exit-close').addEventListener('click',function(){close(true);});
+  popup.querySelector('.exit-dismiss').addEventListener('click',function(){close(true);});
+  popup.addEventListener('click',function(e){ if(e.target===popup) close(true); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(true); });
+  popup.querySelector('.exit-cta').addEventListener('click',function(e){
+    set(LAST,Date.now()); close(false);
+    var test=document.getElementById('test');
+    if(test){ e.preventDefault(); history.replaceState(null,'','#test'); test.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+  document.addEventListener('mouseleave',function(e){
+    if(Date.now()-started>8000 && e.clientY<=8) show();
+  });
+  setTimeout(function(){
+    if(!show()){
+      var retry=setInterval(function(){ if(show()||blocked()) clearInterval(retry); },5000);
+      setTimeout(function(){clearInterval(retry);},120000);
+    }
+  },45000);
+  var lastY=window.scrollY||0,lastT=Date.now();
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY||0,now=Date.now(),dy=lastY-y,dt=now-lastT;
+    if(Date.now()-started>15000 && y>500 && dy>350 && dt<450) show();
+    if(dt>120){ lastY=y; lastT=now; }
+  },{passive:true});
+})();
+</script>
+
 </body>
 </html>
