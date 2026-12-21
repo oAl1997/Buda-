@@ -58,6 +58,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--ink3);fo
 footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--bronze)}
 @media(max-width:640px){h1{font-size:2rem}body{font-size:17px}.cta{padding:34px 22px}}
 </style>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#111110" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="אושר חסון" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" href="assets/logo.png" />
 </head>
 <body>
 <header><div class="wrap">
@@ -104,5 +111,38 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
 <a href="https://m.me/100005741611505" target="_blank" rel="noopener">דברו איתי במסנג׳ר</a> ·
 <a href="./">דף הבית</a>
 </div></footer>
+<!-- PWA: התקנה כאפליקציה -->
+<style>
+  #pwa-install{position:fixed;z-index:80;inset-inline-start:50%;transform:translateX(50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:8px;background:#111110;color:#f4f3ef;border:1px solid #c9a876;border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(17,17,16,.28)}
+  #pwa-install.show{display:inline-flex}
+  @media (min-width:761px){#pwa-install{bottom:24px}}
+</style>
+<button id="pwa-install" type="button" aria-label="התקן אפליקציה">התקן אפליקציה</button>
+<script>
+(function(){
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+  var deferred = null;
+  var btn = document.getElementById('pwa-install');
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    if (btn) btn.classList.add('show');
+  });
+  if (btn) btn.addEventListener('click', function(){
+    if (!deferred) return;
+    btn.classList.remove('show');
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; });
+  });
+  window.addEventListener('appinstalled', function(){
+    deferred = null;
+    if (btn) btn.classList.remove('show');
+  });
+})();
+</script>
 </body>
 </html>
