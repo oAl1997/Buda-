@@ -1,5 +1,5 @@
 /* אושר חסון | מאסטר NLP — service worker */
-const CACHE = 'osher-hasson-v5';
+const CACHE = 'osher-hasson-v6';
 const CORE = [
   '/Buda-/',
   '/Buda-/index.html',
@@ -12,7 +12,10 @@ const CORE = [
   '/Buda-/zugiyut-nlp.html',
   '/Buda-/letzet-mehaminus.html',
   '/Buda-/mentor-nlp-hadera.html',
-  '/Buda-/livuy-ishi.html'
+  '/Buda-/livuy-ishi.html',
+  '/Buda-/terms.html',
+  '/Buda-/privacy.html',
+  '/Buda-/accessibility.html'
 ];
 
 self.addEventListener('install', (event) => {
