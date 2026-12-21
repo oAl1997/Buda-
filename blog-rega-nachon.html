@@ -189,5 +189,31 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
 })();
 </script>
 
+
+<!-- מדידת מבקרים פרטית, רק אחרי אישור עוגיות -->
+<script>
+(function(){
+  var NS='osherhasson_buda_2026';
+  function pageKey(){
+    var p=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
+    return NS+'_'+p.replace(/[^a-z0-9_-]/gi,'_');
+  }
+  function hit(key){
+    var sk='counted_'+key;
+    try{ if(sessionStorage.getItem(sk)) return; sessionStorage.setItem(sk,'1'); }catch(e){}
+    fetch('https://countapi.mileshilliard.com/api/v1/hit/'+key).catch(function(){
+      fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key).catch(function(){});
+    });
+  }
+  function count(){
+    hit(NS+'_total'); hit(pageKey());
+  }
+  function consent(){ try{return localStorage.getItem('osher-cookie-consent');}catch(e){return null;} }
+  if(consent()==='accepted') count();
+  var a=document.getElementById('cookie-accept');
+  if(a) a.addEventListener('click',function(){ setTimeout(count,50); });
+})();
+</script>
+
 </body>
 </html>
