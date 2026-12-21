@@ -2470,9 +2470,10 @@
 <style>
 .topnav{display:none !important}
 header{position:sticky;top:0;z-index:60;background:rgba(253,253,252,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-#burger-btn{margin-inline-start:auto;flex:0 0 auto;width:52px;height:52px;background:#111110;border:1px solid #111110;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;transition:background .25s}
-#burger-btn span{display:block;width:24px;height:2px;background:#f4f3ef;transition:transform .3s,opacity .3s}
-#burger-btn:hover{background:#97784a;border-color:#97784a}
+#burger-btn{margin-inline-start:auto;flex:0 0 auto;width:52px;height:52px;background:transparent;border:none;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;-webkit-tap-highlight-color:transparent}
+#burger-btn span{display:block;width:26px;height:2px;background:#111110;border-radius:2px;transition:transform .3s,opacity .3s,background .25s}
+#burger-btn:hover span,#burger-btn:focus-visible span{background:#97784a}
+#burger-btn:focus-visible{outline:2px solid #97784a;outline-offset:2px}
 #burger-btn.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 #burger-btn.open span:nth-child(2){opacity:0}
 #burger-btn.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
