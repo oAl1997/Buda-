@@ -87,7 +87,7 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
 <header><div class="wrap">
 <a href="./"><img src="assets/logo.png" alt="הלוגו של אושר חסון — מנטור NLP" /></a>
 <div><div class="name"><a href="./">אושר חסון</a></div><div class="desc">מנטור NLP ליזמים ויזמיות צעירים</div></div>
-<button id="burger-btn" type="button" aria-label="פתיחת תפריט" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
+<button id="search-btn" type="button" aria-label="חיפוש באתר" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button><button id="burger-btn" type="button" aria-label="פתיחת תפריט" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
 <main><div class="wrap">
 <p class="kicker">ליווי אישי · 90 יום · NLP</p>
 <h1>אתם לא חיים. אתם שורדים. וזה הורג אתכם לאט.</h1>
@@ -502,5 +502,154 @@ body.exit-popup-open{overflow:hidden}
 })();
 </script>
 
+
+<!-- site-search -->
+<style>
+#search-btn{margin-inline-start:auto;flex:0 0 auto;width:52px;height:52px;background:transparent;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#111110;padding:0;-webkit-tap-highlight-color:transparent;transition:color .25s}
+#search-btn:hover,#search-btn:focus-visible{color:#97784a}
+#search-btn:focus-visible{outline:2px solid #97784a;outline-offset:2px}
+#burger-btn{margin-inline-start:0}
+#search-overlay{position:fixed;inset:0;z-index:140;background:rgba(17,17,16,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s;font-family:Heebo,sans-serif}
+#search-overlay.open{opacity:1;pointer-events:auto}
+#search-box{max-width:640px;margin:9vh auto 0;background:#fbfaf7;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden;transform:translateY(-14px);transition:transform .3s;width:calc(100% - 32px)}
+#search-overlay.open #search-box{transform:none}
+#search-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #e7e2d8}
+#search-head svg{flex:0 0 auto;color:#97784a}
+#search-input{flex:1;border:none;background:transparent;font-family:inherit;font-size:19px;color:#111110;outline:none;min-width:0}
+#search-input::placeholder{color:#9a958a}
+#search-close{flex:0 0 auto;width:38px;height:38px;border:none;background:transparent;font-size:22px;line-height:1;color:#6d675c;cursor:pointer;border-radius:50%}
+#search-close:hover{color:#111110;background:#f0ece3}
+#search-results{max-height:58vh;overflow-y:auto;padding:8px}
+#search-results a{display:block;padding:13px 14px;border-radius:14px;text-decoration:none;color:#111110}
+#search-results a:hover,#search-results a.active{background:#f3efe6}
+#search-results .sr-cat{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#97784a;margin-bottom:3px}
+#search-results .sr-title{display:block;font-size:17px;font-weight:700;line-height:1.35}
+#search-results .sr-desc{display:block;font-size:14px;color:#6d675c;line-height:1.5;margin-top:2px}
+#search-results mark{background:transparent;color:#97784a;font-weight:800}
+#search-empty{padding:26px 18px;text-align:center;color:#6d675c;font-size:16px;line-height:1.6}
+#search-hint{padding:10px 18px 14px;font-size:12px;color:#9a958a;border-top:1px solid #e7e2d8}
+@media (max-width:560px){#search-box{margin-top:5vh}#search-input{font-size:17px}}
+</style>
+<div id="search-overlay" role="dialog" aria-modal="true" aria-label="חיפוש באתר" hidden>
+  <div id="search-box">
+    <div id="search-head">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input id="search-input" type="search" placeholder="מה אתם מחפשים? אהבה, כסף, פחד…" autocomplete="off" aria-label="חיפוש באתר">
+      <button id="search-close" type="button" aria-label="סגירת חיפוש">&times;</button>
+    </div>
+    <div id="search-results" role="listbox" aria-label="תוצאות חיפוש"></div>
+    <div id="search-hint">חיפוש בכל עמודי האתר · Enter לפתיחת התוצאה הראשונה · Esc לסגירה</div>
+  </div>
+</div>
+<script>
+(function(){
+  var INDEX=[
+    {t:'דף הבית — אתם כבר מתים',c:'בית',u:'./',d:'אתם לא תקועים — אתם מפחדים לחיות. אושר חסון, מנטור NLP ליזמים ויזמיות צעירים.',k:'בית ראשי אושר חסון מנטור מתים חיים'},
+    {t:'מבחן התאמה לליווי',c:'בית',u:'index.html#test',d:'מתאימים לליווי? מבחן קצר של דקה שיגלה אם אתם תקועים, או מפחדים לחיות.',k:'מבחן התאמה טופס שאלון בדיקה ציון אחוזים'},
+    {t:'מי אני — נעים להכיר',c:'בית',u:'index.html#about',d:'אושר חסון, מנטור NLP מחדרה. הסיפור, הדרך והגישה.',k:'מי אני אודות אושר חסון סיפור תמונה'},
+    {t:'חדר הבריחה — שלוש דלתות',c:'בית',u:'index.html#escape',d:'פחד, כסף, מה יגידו. שלוש דלתות, ואחת מהן מובילה החוצה.',k:'חדר בריחה דלתות פחד כסף מה יגידו משחק'},
+    {t:'כמה שנים עוד? מחשבון השבועות',c:'בית',u:'index.html#price',d:'4,160 שבועות עד גיל 80. כמה נשארו לכם, וכמה כבר עברו?',k:'שבועות שנים גיל מחשבון זמן חיים 80'},
+    {t:'אהבה, כסף, בריאות — שלושה תחומים',c:'בית',u:'index.html#topics',d:'שלושת התחומים שבהם אתם מפסידים, מאותה סיבה אחת.',k:'אהבה כסף בריאות זוגיות תחומים'},
+    {t:'שיחת היכרות חינם, 30 דקות',c:'בית',u:'index.html#start',d:'בלי התחייבות ובלי מכירות. בודקים אם אנחנו מתאימים.',k:'שיחה חינם היכרות מסנג׳ר קשר התחלה'},
+    {t:'שאלות נפוצות',c:'בית',u:'index.html#faq',d:'מה שכולם שואלים על הליווי, השיטה והמחיר.',k:'שאלות נפוצות תשובות מחיר איך עובד'},
+    {t:'ליווי אישי 90 יום — אהבה, כסף ובריאות',c:'ליווי',u:'livuy-ishi.html',d:'פגישה שבועית, משימות וזמינות בוואטסאפ. מחיר השקה 1,800 ש״ח — 20 ש״ח ליום.',k:'ליווי אישי מחיר תשלום ביט 1800 תוכנית 90 יום להצטרף'},
+    {t:'הבלוג',c:'בלוג',u:'blog.html',d:'על ההמתנה לרגע הנכון, הפחד ממה יגידו ומירוץ העכברים. בלי נחמה, בלי תירוצים.',k:'בלוג מאמרים פוסטים קריאה'},
+    {t:'למה אתם מחכים לרגע הנכון? הוא לא יבוא',c:'בלוג',u:'blog-rega-nachon.html',d:'״עוד לא הזמן״ קבר יותר חלומות מכל כישלון.',k:'רגע נכון המתנה אחר כך זמן חלומות דחיינות'},
+    {t:'הפחד ממה יגידו: מי מנהל את החיים שלכם?',c:'בלוג',u:'blog-pahad-ma-yagidu.html',d:'אתם לא מפחדים להיכשל, אתם מפחדים שמישהו יראה שניסיתם.',k:'פחד מה יגידו בושה מבטים אנשים שיפוטיות'},
+    {t:'מירוץ העכברים: כמה ימי ראשון עוד תסכימו לחיות?',c:'בלוג',u:'blog-mirutz-haachbarim.html',d:'שוב אותה עבודה, שוב אותה משכורת. איך יוצאים מזה?',k:'מירוץ העכברים עבודה משכורת יום ראשון מטריקס'},
+    {t:'מנטור ליזמים ויזמיות צעירים',c:'נושאים',u:'mentor-leyazamim-tzeirim.html',d:'שוברים אמונות מגבילות, מפסיקים לחכות ומתחילים לזוז.',k:'מנטור יזמים יזמיות צעירים עסק עצמאי'},
+    {t:'איך לצאת ממירוץ העכברים',c:'נושאים',u:'letzet-mimerutz-haachbarim.html',d:'לא בעוד קורס ולא בעוד הבטחה. הצעד הראשון החוצה.',k:'לצאת מירוץ העכברים עבודה שכיר חופש'},
+    {t:'פחד להתחיל עסק: איך מתגברים עליו',c:'נושאים',u:'pahad-lehathil-esek.html',d:'הפחד עוצר יזמים ויזמיות יותר מכל מתחרה.',k:'פחד להתחיל עסק יזמות עצמאי התחלה סיכון'},
+    {t:'אמונות מגבילות על כסף: איך שוברים אותן',c:'נושאים',u:'emunot-magbilot-kesef.html',d:'אמונות כסף מהבית מנהלות אתכם בלי שתרגישו. ככה משנים אותן.',k:'אמונות מגבילות כסף עשירים עוני שפע'},
+    {t:'מנטור NLP בחדרה',c:'נושאים',u:'mentor-nlp-hadera.html',d:'ליווי באהבה, בכסף ובבריאות ליזמים ויזמיות מחדרה והסביבה, וגם מרחוק.',k:'חדרה גבעת אולגה פרדס חנה נתניה קרוב אזור'},
+    {t:'איך למצוא זוגיות',c:'נושאים',u:'zugiyut-nlp.html',d:'הדפוסים והאמונות שמרחיקים אהבה, ואיך משנים אותם מבפנים.',k:'זוגיות אהבה דייטים רווקים רווקות קשר'},
+    {t:'איך לצאת מהמינוס',c:'נושאים',u:'letzet-mehaminus.html',d:'ההרגלים והאמונות שמחזיקים אתכם במינוס, ואיך שוברים אותם.',k:'מינוס חובות בנק כסף הלוואות משכורת'}
+  ];
+  var overlay=document.getElementById('search-overlay'),
+      input=document.getElementById('search-input'),
+      results=document.getElementById('search-results'),
+      openBtn=document.getElementById('search-btn'),
+      closeBtn=document.getElementById('search-close'),
+      activeIdx=-1,current=[];
+  if(!overlay||!openBtn)return;
+  function esc(s){return s.replace(/[&<>"']/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
+  function norm(s){return s.toLowerCase().replace(/[״"׳']/g,'').trim();}
+  function mark(text,q){
+    var i=norm(text).indexOf(q);
+    if(i<0||!q)return esc(text);
+    return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length));
+  }
+  function render(list,q){
+    current=list;activeIdx=list.length?0:-1;
+    if(!list.length){
+      results.innerHTML='<div id="search-empty">לא נמצא כלום על ״'+esc(input.value.trim())+'״.<br>נסו: אהבה, כסף, פחד, ליווי, מבחן.</div>';
+      return;
+    }
+    results.innerHTML=list.map(function(it,i){
+      return '<a href="'+it.u+'" role="option" data-i="'+i+'"'+(i===0?' class="active"':'')+'>'+
+        '<span class="sr-cat">'+esc(it.c)+'</span>'+
+        '<span class="sr-title">'+mark(it.t,q)+'</span>'+
+        '<span class="sr-desc">'+esc(it.d)+'</span></a>';
+    }).join('');
+  }
+  function search(){
+    var q=norm(input.value);
+    if(!q){render(INDEX.slice(0,8),'');return;}
+    var words=q.split(/\s+/);
+    var scored=[];
+    INDEX.forEach(function(it){
+      var title=norm(it.t),keys=norm(it.k),desc=norm(it.d),cat=norm(it.c),score=0,ok=true;
+      words.forEach(function(w){
+        if(title.indexOf(w)>-1)score+=5;
+        else if(keys.indexOf(w)>-1)score+=3;
+        else if(cat.indexOf(w)>-1)score+=2;
+        else if(desc.indexOf(w)>-1)score+=1;
+        else ok=false;
+      });
+      if(ok)scored.push({it:it,score:score});
+    });
+    scored.sort(function(a,b){return b.score-a.score;});
+    render(scored.map(function(s){return s.it;}),words[0]);
+  }
+  function setActive(i){
+    var links=results.querySelectorAll('a');
+    if(!links.length)return;
+    activeIdx=Math.max(0,Math.min(i,links.length-1));
+    links.forEach(function(a,j){a.classList.toggle('active',j===activeIdx);});
+    links[activeIdx].scrollIntoView({block:'nearest'});
+  }
+  function open(){
+    overlay.hidden=false;
+    requestAnimationFrame(function(){overlay.classList.add('open');});
+    document.body.style.overflow='hidden';
+    input.value='';search();
+    setTimeout(function(){input.focus();},60);
+  }
+  function close(){
+    overlay.classList.remove('open');
+    document.body.style.overflow='';
+    setTimeout(function(){overlay.hidden=true;},300);
+    openBtn.focus();
+  }
+  openBtn.addEventListener('click',open);
+  closeBtn.addEventListener('click',close);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+  input.addEventListener('input',search);
+  document.addEventListener('keydown',function(e){
+    if(overlay.hidden){
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}
+      return;
+    }
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowDown'){e.preventDefault();setActive(activeIdx+1);}
+    else if(e.key==='ArrowUp'){e.preventDefault();setActive(activeIdx-1);}
+    else if(e.key==='Enter'&&current.length){
+      e.preventDefault();
+      window.location.href=current[Math.max(0,activeIdx)].u;
+    }
+  });
+})();
+</script>
+<!-- /site-search -->
 </body>
 </html>

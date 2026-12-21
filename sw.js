@@ -1,5 +1,5 @@
 /* אושר חסון | מאסטר NLP — service worker */
-const CACHE = 'osher-hasson-v3';
+const CACHE = 'osher-hasson-v4';
 const CORE = [
   '/Buda-/',
   '/Buda-/index.html',
