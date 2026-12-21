@@ -109,7 +109,8 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
 <footer><div class="wrap">
 אושר חסון · מנטור NLP ליזמים ויזמיות צעירים · חדרה ·
 <a href="https://m.me/100005741611505" target="_blank" rel="noopener">דברו איתי במסנג׳ר</a> ·
-<a href="./">דף הבית</a>
+<a href="./">דף הבית</a> ·
+<a href="blog.html">בלוג</a>
 </div></footer>
 <!-- PWA: התקנה כאפליקציה -->
 <style>
@@ -144,5 +145,36 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
   });
 })();
 </script>
+
+<!-- אישור קבצי עוגיות -->
+<style>
+#cookie-banner{position:fixed;z-index:90;bottom:16px;inset-inline:16px;max-width:640px;margin:0 auto;background:#111110;color:#f4f3ef;border:1px solid #c9a876;padding:18px 22px;display:none;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 14px 40px rgba(17,17,16,.35);font-family:Heebo,sans-serif}
+#cookie-banner.show{display:flex}
+#cookie-banner p{margin:0;flex:1 1 260px;font-size:.95rem;line-height:1.6;color:rgba(244,243,239,.88)}
+#cookie-banner .cookie-btns{display:flex;gap:10px}
+#cookie-banner button{font:inherit;font-size:.92rem;letter-spacing:.06em;padding:10px 26px;cursor:pointer;border:1px solid #c9a876}
+#cookie-accept{background:#c9a876;color:#111110}
+#cookie-decline{background:transparent;color:#f4f3ef}
+#cookie-banner button:hover{opacity:.85}
+</style>
+<div id="cookie-banner" role="dialog" aria-label="אישור קבצי עוגיות">
+<p>האתר משתמש בקבצי עוגיות לשיפור החוויה.</p>
+<div class="cookie-btns">
+<button id="cookie-accept" type="button">אישור</button>
+<button id="cookie-decline" type="button">דחייה</button>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='osher-cookie-consent';
+  var banner=document.getElementById('cookie-banner');
+  try{ if(!localStorage.getItem(KEY) && banner) banner.classList.add('show'); }catch(e){ if(banner) banner.classList.add('show'); }
+  function choose(v){ try{ localStorage.setItem(KEY,v); }catch(e){} if(banner) banner.classList.remove('show'); }
+  var a=document.getElementById('cookie-accept'), d=document.getElementById('cookie-decline');
+  if(a) a.addEventListener('click',function(){choose('accepted');});
+  if(d) d.addEventListener('click',function(){choose('declined');});
+})();
+</script>
+
 </body>
 </html>

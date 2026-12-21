@@ -1124,6 +1124,13 @@
 <meta name="apple-mobile-web-app-title" content="אושר חסון" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="apple-touch-icon" href="assets/logo.png" />
+
+<style>
+  .topnav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .topbar .topnav a{border-color:transparent;padding:10px 16px;color:var(--ink-2,#3d3d38)}
+  .topbar .topnav a:hover{background:transparent;border-color:var(--ink);color:var(--ink)}
+  @media(max-width:640px){.topbar-inner{flex-wrap:wrap}.topnav{width:100%}}
+</style>
 </head>
 <body>
 
@@ -1154,7 +1161,11 @@
         <span class="desc">מנטור NLP ליזמים ויזמיות</span>
       </div>
     </div>
-    <a href="#start">לדבר איתי</a>
+    <nav class="topnav" aria-label="ניווט ראשי">
+      <a href="./">בית</a>
+      <a href="blog.html">בלוג</a>
+      <a href="#test">מבחן התאמה</a>
+    </nav>
   </div>
 </header>
 
@@ -2376,5 +2387,36 @@
   });
 })();
 </script>
+
+<!-- אישור קבצי עוגיות -->
+<style>
+#cookie-banner{position:fixed;z-index:90;bottom:16px;inset-inline:16px;max-width:640px;margin:0 auto;background:#111110;color:#f4f3ef;border:1px solid #c9a876;padding:18px 22px;display:none;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 14px 40px rgba(17,17,16,.35);font-family:Heebo,sans-serif}
+#cookie-banner.show{display:flex}
+#cookie-banner p{margin:0;flex:1 1 260px;font-size:.95rem;line-height:1.6;color:rgba(244,243,239,.88)}
+#cookie-banner .cookie-btns{display:flex;gap:10px}
+#cookie-banner button{font:inherit;font-size:.92rem;letter-spacing:.06em;padding:10px 26px;cursor:pointer;border:1px solid #c9a876}
+#cookie-accept{background:#c9a876;color:#111110}
+#cookie-decline{background:transparent;color:#f4f3ef}
+#cookie-banner button:hover{opacity:.85}
+</style>
+<div id="cookie-banner" role="dialog" aria-label="אישור קבצי עוגיות">
+<p>האתר משתמש בקבצי עוגיות לשיפור החוויה.</p>
+<div class="cookie-btns">
+<button id="cookie-accept" type="button">אישור</button>
+<button id="cookie-decline" type="button">דחייה</button>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='osher-cookie-consent';
+  var banner=document.getElementById('cookie-banner');
+  try{ if(!localStorage.getItem(KEY) && banner) banner.classList.add('show'); }catch(e){ if(banner) banner.classList.add('show'); }
+  function choose(v){ try{ localStorage.setItem(KEY,v); }catch(e){} if(banner) banner.classList.remove('show'); }
+  var a=document.getElementById('cookie-accept'), d=document.getElementById('cookie-decline');
+  if(a) a.addEventListener('click',function(){choose('accepted');});
+  if(d) d.addEventListener('click',function(){choose('declined');});
+})();
+</script>
+
 </body>
 </html>
