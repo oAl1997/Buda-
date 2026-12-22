@@ -298,6 +298,17 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
 <!-- מדידת מבקרים פרטית, רק אחרי אישור עוגיות -->
 <script>
 (function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.has('no-count')||q.has('nocount')){
+      var v=q.get('no-count'); if(v===null) v=q.get('nocount');
+      try{ if(v==='0') localStorage.removeItem('osher_no_count'); else localStorage.setItem('osher_no_count','1'); }catch(e){}
+      q.delete('no-count'); q.delete('nocount');
+      var qs=q.toString();
+      try{ history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); }catch(e){}
+    }
+    if(localStorage.getItem('osher_no_count')==='1') return;
+  }catch(e){}
   var NS='osherhasson_buda_2026';
   function pageKey(){
     var p=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
