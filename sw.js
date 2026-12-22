@@ -1,5 +1,5 @@
 /* אושר חסון | מאסטר NLP — service worker */
-const CACHE = 'osher-hasson-v9';
+const CACHE = 'osher-hasson-v10';
 const CORE = [
   '/Buda-/',
   '/Buda-/index.html',
@@ -20,7 +20,12 @@ const CORE = [
   '/Buda-/bitahon-atzmi-namuch.html',
   '/Buda-/lehathil-esek-mehabayit.html',
   '/Buda-/dahyanut.html',
-  '/Buda-/pahad-mikishalon.html'
+  '/Buda-/pahad-mikishalon.html',
+  '/Buda-/lehafsik-lidhot.html',
+  '/Buda-/lama-mefahed-ma-yagidu.html',
+  '/Buda-/letzet-mehaminus-bli-halvaa.html',
+  '/Buda-/lehafsik-lahshov-al-haex.html',
+  '/Buda-/lehathil-esek-bli-kesef.html'
 ];
 
 self.addEventListener('install', (event) => {
