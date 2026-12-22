@@ -91,7 +91,7 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
 <li><strong>מבחן ההתאמה באתר:</strong> שם, פרטי קשר (טלפון או דואר אלקטרוני) ותשובותיכם לשאלות המבחן, כפי שמילאתם מרצונכם.</li>
 <li><strong>פניות ישירות:</strong> תוכן הודעות שאתם שולחים במסנג׳ר, בוואטסאפ או בדואר אלקטרוני.</li>
 <li><strong>עוגיות ואחסון מקומי:</strong> האתר שומר בדפדפן את בחירתכם בבאנר העוגיות ואת העובדה שצפיתם בחלון קופץ, כדי לא להציגם שוב ושוב. מידע זה נשאר במכשיר שלכם.</li>
-<li><strong>ספירת מבקרים:</strong> רק אם אישרתם עוגיות, נספרת כניסה לעמוד באופן מצטבר ואנונימי (מספר כניסות לעמוד, בלי לזהות אתכם אישית), פעם אחת לביקור בכל עמוד.</li>
+<li><strong>ספירת מבקרים ומקור כניסה:</strong> רק אם אישרתם עוגיות, נספרת כניסה לעמוד באופן מצטבר ואנונימי (מספר כניסות לעמוד, בלי לזהות אתכם אישית), פעם אחת לביקור בכל עמוד. באותו אופן נספר גם מקור הכניסה הכללי לאתר (למשל גוגל, פייסבוק, אינסטגרם או כניסה ישירה), בלי לשמור את הכתובת שממנה הגעתם ובלי לזהות אתכם אישית.</li>
 <li><strong>יומני שרת:</strong> האתר מתארח ב-GitHub Pages; ספק האחסון עשוי לרשום נתוני גלישה טכניים כמקובל (כגון כתובת IP וסוג דפדפן) לצורכי תפעול ואבטחה.</li>
 </ul>
 
@@ -243,8 +243,23 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
       fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key).catch(function(){});
     });
   }
+  function sourceKey(){
+    var ref='';
+    try{ ref=document.referrer||''; }catch(e){}
+    if(!ref) return NS+'_src_direct';
+    var host='';
+    try{ host=new URL(ref).hostname.toLowerCase(); }catch(e){ return NS+'_src_other'; }
+    if(host===location.hostname.toLowerCase()) return null;
+    if(/(^|\.)google\./.test(host)) return NS+'_src_google';
+    if(host==='facebook.com'||host==='l.facebook.com'||host==='m.facebook.com'||/(^|\.)facebook\.com$/.test(host)) return NS+'_src_facebook';
+    if(/(^|\.)instagram\.com$/.test(host)) return NS+'_src_instagram';
+    if(/(^|\.)whatsapp\.com$/.test(host)) return NS+'_src_whatsapp';
+    if(/(^|\.)threads\.(net|com)$/.test(host)) return NS+'_src_threads';
+    return NS+'_src_other';
+  }
   function count(){
     hit(NS+'_total'); hit(pageKey());
+    var sk=sourceKey(); if(sk) hit(sk);
   }
   function consent(){ try{return localStorage.getItem('osher-cookie-consent');}catch(e){return null;} }
   if(consent()==='accepted') count();

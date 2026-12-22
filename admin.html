@@ -57,6 +57,12 @@ ol{line-height:2;color:rgba(244,243,239,.85)}
     </section>
 
     <section class="card">
+      <h2>מקורות כניסה</h2>
+      <div class="grid" id="sources"></div>
+      <p class="note">מאיפה הגיעו המבקרים, מהרגע שהמעקב חובר (לא רטרואקטיבי). נספר רק מבקר שאישר עוגיות, פעם אחת לביקור. "ישיר / לא ידוע" כולל גם כניסות מוואטסאפ ומאפליקציות שלא מעבירות מקור.</p>
+    </section>
+
+    <section class="card">
       <h2>קישורים מהירים</h2>
       <div class="links">
         <a href="https://oal1997.github.io/Buda-/" target="_blank" rel="noopener">האתר הראשי</a>
@@ -77,7 +83,7 @@ ol{line-height:2;color:rgba(244,243,239,.85)}
 
     <section class="card">
       <h2>רוצה סטטיסטיקה מלאה?</h2>
-      <p class="note">המונה כאן נותן מספר מבקרים בלבד. לסטטיסטיקה מלאה (מאיפה הגיעו, איזה עמוד הכי חזק) פותחים חשבון חינמי ב-GoatCounter, דקה אחת:</p>
+      <p class="note">המונה כאן נותן מספר מבקרים ומקורות כניסה. לסטטיסטיקה מלאה עוד יותר (זמן שהייה, מכשירים) פותחים חשבון חינמי ב-GoatCounter, דקה אחת:</p>
       <ol>
         <li>נכנסים ל-goatcounter.com ולוחצים Sign up</li>
         <li>בוחרים שם אתר, למשל osherhasson</li>
@@ -101,6 +107,15 @@ ol{line-height:2;color:rgba(244,243,239,.85)}
     ['pahad-lehathil-esek','פחד להתחיל עסק'],
     ['emunot-magbilot-kesef','אמונות על כסף'],
     ['mentor-nlp-hadera','מנטור NLP בחדרה']
+  ];
+  var SOURCES=[
+    ['src_google','מגוגל'],
+    ['src_facebook','מפייסבוק'],
+    ['src_instagram','מאינסטגרם'],
+    ['src_whatsapp','מוואטסאפ'],
+    ['src_threads','מת׳רדס'],
+    ['src_direct','ישיר / לא ידוע'],
+    ['src_other','אחר']
   ];
   var login=document.getElementById('login'), dash=document.getElementById('dash');
   function show(){ login.classList.add('hidden'); dash.classList.remove('hidden'); loadStats(); }
@@ -151,6 +166,17 @@ ol{line-height:2;color:rgba(244,243,239,.85)}
       var n=await getCount(NS+'_'+PAGES[i][0]);
       var el=document.getElementById('stat-'+PAGES[i][0]);
       if(el) el.textContent=n.toLocaleString('he-IL');
+    }
+    var sbox=document.getElementById('sources');
+    if(sbox){
+      sbox.innerHTML=SOURCES.map(function(s){
+        return '<div class="stat"><b id="stat-'+s[0]+'">…</b><span>'+s[1]+'</span></div>';
+      }).join('');
+      for(var j=0;j<SOURCES.length;j++){
+        var m=await getCount(NS+'_'+SOURCES[j][0]);
+        var sel=document.getElementById('stat-'+SOURCES[j][0]);
+        if(sel) sel.textContent=m.toLocaleString('he-IL');
+      }
     }
   }
 })();

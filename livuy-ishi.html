@@ -290,8 +290,23 @@ footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--br
       fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key).catch(function(){});
     });
   }
+  function sourceKey(){
+    var ref='';
+    try{ ref=document.referrer||''; }catch(e){}
+    if(!ref) return NS+'_src_direct';
+    var host='';
+    try{ host=new URL(ref).hostname.toLowerCase(); }catch(e){ return NS+'_src_other'; }
+    if(host===location.hostname.toLowerCase()) return null;
+    if(/(^|\.)google\./.test(host)) return NS+'_src_google';
+    if(host==='facebook.com'||host==='l.facebook.com'||host==='m.facebook.com'||/(^|\.)facebook\.com$/.test(host)) return NS+'_src_facebook';
+    if(/(^|\.)instagram\.com$/.test(host)) return NS+'_src_instagram';
+    if(/(^|\.)whatsapp\.com$/.test(host)) return NS+'_src_whatsapp';
+    if(/(^|\.)threads\.(net|com)$/.test(host)) return NS+'_src_threads';
+    return NS+'_src_other';
+  }
   function count(){
     hit(NS+'_total'); hit(pageKey());
+    var sk=sourceKey(); if(sk) hit(sk);
   }
   function consent(){ try{return localStorage.getItem('osher-cookie-consent');}catch(e){return null;} }
   if(consent()==='accepted') count();
